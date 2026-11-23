@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
-# Federated inventory draft; unknowns logged, validation local only.
+# Federated inventory draft; validation local only.
 cdh_schema_version: v0.5.0
 extensions:
 - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
@@ -25,7 +25,7 @@ cdh:
   - climate
   - agricultural-production
 created: '2026-11-19'
-updated: '2026-11-19'
+updated: '2026-11-23'
 access: public
 note: 'Checked 2026-11-19. Select indicator/date and inspect source and processing level through getIndicatorsInfo.
   Level 0 denotes final processing; recent data may be revised. Rainfall for 21–31 October 2026 was a CHIRPS
@@ -51,17 +51,34 @@ note: 'Checked 2026-11-19. Select indicator/date and inspect source and processi
   public download form; getDataDownload.php supplies current country and variable/class/sensor IDs, then the
   form uses export/rum/export.php. Endpoints are provider implementation details and may change. Complete redistribution
   rights per upstream component, immutable release version, full file manifest and dedicated dataset citation
-  remain unknown.'
+  remain unknown. Provider follow-up 2026-11-23: CHIRPS v3 explicitly links CC BY 4.0 (alongside public-domain
+  wording); use attribution. AgERA5 and C3S soil-moisture catalogue JSON-LD identify CC-BY-4.0. The JRC-authored
+  FPAR data card names JRC D.5 as owner and states CC BY 4.0, but describes an older MODIS/VIIRS series; current
+  lineage still needs mapping. Current common-input terms are better evidenced; blanket redistribution of all
+  derived and legacy archive products remains unconfirmed. JRC requests the warning-classification v8 technical
+  report as the citation for downloaded data; this is a citation, not a dataset DOI. The v9 transition notice
+  dates the system change to 2026-09-15 and says WSI retains CHIRPS v2 pending full reprocessing in Q1 2027,
+  superseding the homepage December 2026 cue. Do not shortlist v2 daily as a new asset. Discovery for 20261111
+  returned only SM_combined with level 100 and DUMMY source: availability metadata is not evidence of usable
+  observations. Live access retest 2026-11-23 supersedes the 2026-11-19 raster example: discovery for 20261021
+  now reports RAIN level 0 (CHIRPS v3 Final plus AgERA5 Final), but its advertised rainfall TIFF and directory
+  return HTTP 404. The old 2,669,439-byte file size and pixel interpretation describe the earlier successful
+  snapshot, not current accessibility. Use the documented statistics fallback: linked Eswatini CSV returned
+  419,686 bytes / 5,452 rows without credentials. Columns identify region, variable, class, sensor, YYYYMMDD
+  dekad start and value. Rainfall means accumulated millimetres for that dekad; class Crop selects cropland
+  statistics, not a station value. CSV labels sensor ECMWF-CHIRPS and HTTP header asap-version 7.0; current
+  export input/algorithm lineage is unconfirmed. Do not relabel it CHIRPS v3 merely because the discovery endpoint
+  describes a different raster route.'
 data:
 - name: indicator-discovery-example
   locations:
   - url: https://agricultural-production-hotspots.ec.europa.eu/getIndicatorsInfo.php?dekad=20261021
-- name: rain-20261021
-  description: Worked raster for a value-level read; an individual dekad, not full archive.
-  media_type: image/tiff
-  file_size: 2669439
+- name: eswatini-crop-rainfall-statistics
+  description: 'Working fallback; country/variable/class selection, not full indicator archive. Snapshot 2026-11-23:
+    419686 bytes, 5452 rows.'
+  media_type: text/csv
   locations:
-  - url: https://agricultural-production-hotspots.ec.europa.eu/data/indicators_rain/rain/rain_20261021.tif
+  - url: https://agricultural-production-hotspots.ec.europa.eu/export/rum/export.php?gaul_level=1&country_id=182&variable_name=Rainfall&class_name=Crop&variable_id=10&class_id=1&classesset_id=2&sensor_id=4
 additional_links:
 - rel: describedby
   title: ASAP download and data terms
@@ -81,6 +98,24 @@ additional_links:
 - rel: describedby
   title: Current statistics selector values
   url: https://agricultural-production-hotspots.ec.europa.eu/getDataDownload.php
+- rel: describedby
+  title: CHIRPS v3 terms
+  url: https://chc.ucsb.edu/data/chirps3
+- rel: describedby
+  title: AgERA5 CC BY metadata
+  url: https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators?tab=overview
+- rel: describedby
+  title: Soil moisture CC BY metadata
+  url: https://cds.climate.copernicus.eu/datasets/satellite-soil-moisture?tab=overview
+- rel: describedby
+  title: JRC-authored FPAR data card
+  url: https://github.com/WUR-AI/AgML-CY-Bench/blob/main/data_preparation/global_fpar_500m/README.md
+- rel: describedby
+  title: ASAP v9 transition and revision policy
+  url: https://agricultural-production-hotspots.ec.europa.eu/notification_v9.php
+- rel: describedby
+  title: Previously readable rainfall TIFF; HTTP 404 on 2026-11-23
+  url: https://agricultural-production-hotspots.ec.europa.eu/data/indicators_rain/rain/rain_20261021.tif
 contact:
 - organization: European Commission, Joint Research Centre
   email: jrc-asap@ec.europa.eu
@@ -92,3 +127,32 @@ contact:
   roles:
   - maintainer
   url: https://github.com/peetmate/climate-assets
+citation:
+  authors:
+  - organization: European Commission, Joint Research Centre
+  - family: Meroni
+    given: M.
+  - family: Rembold
+    given: F.
+  - family: Vojnovic
+    given: P.
+  - family: Collivignarelli
+    given: F.
+  - family: Kerdiles
+    given: H.
+  - family: Urbano
+    given: F.
+  - family: Garrido Martin
+    given: J.
+  - family: Agudo Bravo
+    given: L.
+  - family: Dimou
+    given: M.
+  - family: Bande
+    given: A.
+  - family: Veiga Lopez-Pena
+    given: J.M.
+  date: '2025'
+  title: The warning classification scheme of ASAP – Anomaly hot Spots of Agricultural Production, v8.0
+  publisher: Publications Office of the European Union
+  url: https://doi.org/10.2760/6814458

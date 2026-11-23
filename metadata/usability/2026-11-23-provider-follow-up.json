@@ -1,0 +1,728 @@
+{
+  "checked_on": "2026-11-23",
+  "scope": "Local only; no CDH validation or owner contact",
+  "entry_only_results": [
+    {
+      "entry_sha256": "285e71aba6e644cabaa6d9d4085e12405271c57cad2302c8fcbe9034495d0d74",
+      "checked_at_utc": "2026-11-23T14:25:04.215046+00:00",
+      "question": "What was the crop-area average accumulated rainfall in Hhohho, Eswatini, for 21–31 October 2026, and can the published raster and statistics routes be used anonymously?",
+      "outcome": "passed_statistics_value_test_with_raster_access_failure",
+      "observation": {
+        "discovery_http_status": 200,
+        "discovery_product_count": 12,
+        "rain_metadata": {
+          "indicator_group": "RAIN",
+          "indicator_name": "RAIN",
+          "location": "/data/indicators_rain/rain/rain_20261021.tif",
+          "level": "0",
+          "sources_level": "[\"CDS AgERA5:FINAL:0\", \"CHIRPS RAIN:v3 Final:0\"]",
+          "crs": "EPSG:4326",
+          "resolution": "2700,7200",
+          "description": "values = {rainfall,mm,0,10000,0,10000,0,1}; flags = {-9999=nodata}"
+        },
+        "resolved_raster_url": "https://agricultural-production-hotspots.ec.europa.eu/data/indicators_rain/rain/rain_20261021.tif",
+        "full_get_status": 404,
+        "repeated_full_get_status": 404,
+        "range_get_status": 404,
+        "response_bytes": 236,
+        "response_type": "text/html; charset=iso-8859-1",
+        "provider_linked_rain_directory_status": 404,
+        "actual_sample_value": null,
+        "actual_sample_bytes": null,
+        "statistics": {
+          "url": "https://agricultural-production-hotspots.ec.europa.eu/export/rum/export.php?gaul_level=1&country_id=182&variable_name=Rainfall&class_name=Crop&variable_id=10&class_id=1&classesset_id=2&sensor_id=4",
+          "status": 200,
+          "bytes": 419686,
+          "content_type": "text/csv;charset=utf-8",
+          "sha256": "9e6644ff114e97da745b2b1a0164ad6849f30cde92a2c58208248feec2ae948c",
+          "rows": 5452,
+          "regions": [
+            "Hhohho",
+            "Lubombo",
+            "Manzini",
+            "Shiselweni"
+          ],
+          "date_label_min": "19890101",
+          "date_label_max": "20261101",
+          "sample_row": {
+            "country_id": "182",
+            "country_name": "Eswatini",
+            "region_id": "3015",
+            "region_name": "Hhohho",
+            "variable_id": "10",
+            "variable_name": "Rainfall",
+            "sensor_id": "4",
+            "sensor_name": "ECMWF-CHIRPS",
+            "class_id": "1",
+            "class_name": "Crop",
+            "date": "20261021",
+            "value": "5.774"
+          },
+          "decoded_value": 5.774,
+          "unit": "mm",
+          "period_start": "2026-10-21",
+          "period_end": "2026-10-31",
+          "place": "Hhohho, Eswatini, ASAP region_id 3015",
+          "spatial_support": "Average over Crop class in ASAP GAUL1 unit; classesset_id 2 (all crop, not growing-cycle-only)",
+          "http_asap_version": "7.0",
+          "encoding": "UTF-8 CSV; numeric value directly represented, no scale/offset applied"
+        }
+      },
+      "interpretation": "Provider discovery succeeds and now labels the worked rainfall product final (level 0, CHIRPS v3 Final plus AgERA5 FINAL), superseding the earlier preliminary state described in the entry. Following its current relative location exactly produces HTTP 404, including a retry and a byte-range request. Consequently the rainfall question cannot be answered from an actual observation in this test. Intended units are accumulated mm, period 21–31 October 2026, place 36.82 E, 1.28 S; these are metadata-decoded intent, not a verified numeric measurement. The web-search cached directory is not evidence of present byte access. An independent fallback following the entry-described download form and its current selector IDs succeeded: Hhohho crop-area average accumulated rainfall is 5.774 mm for 21–31 October 2026. This answers the revised statistics question, not the original Nairobi grid-cell question. Provider download documentation defines regional averages and cumulative dekadal rainfall; current indicator metadata supplies mm. The CSV itself has no explicit unit column. Its ECMWF-CHIRPS sensor label and HTTP asap-version 7.0 do not establish v9/CHIRPS3 lineage.",
+      "licence_findings": {
+        "jrc": "Provider download page permits reuse with source acknowledgement. Its required data citation is the 2025 warning-classification v8 technical report (doi:10.2760/6814458), not a dataset DOI.",
+        "chirps3": "Linked provider terms explicitly link CC BY 4.0 while also using public-domain wording; attribution is a supported conservative condition.",
+        "agera5": "Linked CDS page JSON-LD license is https://spdx.org/licenses/CC-BY-4.0. CDS direct acquisition separately requires acceptance of applicable licences/terms.",
+        "soil_moisture": "Linked CDS page JSON-LD license is https://spdx.org/licenses/CC-BY-4.0.",
+        "fpar": "Linked JRC-authored data card explicitly licenses described FPAR dataset and documents under CC BY 4.0, allowing attributed redistribution/reuse. Its described history stops in 2023 and does not fully map all present derivatives.",
+        "overall": "Common-input attribution terms are evidenced; this test does not establish blanket rights for all derived and legacy products."
+      },
+      "evidence_urls": [
+        "https://agricultural-production-hotspots.ec.europa.eu/getIndicatorsInfo.php?dekad=20261021",
+        "https://agricultural-production-hotspots.ec.europa.eu/data/indicators_rain/rain/rain_20261021.tif",
+        "https://agricultural-production-hotspots.ec.europa.eu/data/indicators_rain/rain/",
+        "https://agricultural-production-hotspots.ec.europa.eu/download.php",
+        "https://agricultural-production-hotspots.ec.europa.eu/notification_v9.php",
+        "https://chc.ucsb.edu/data/chirps3",
+        "https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators?tab=overview",
+        "https://cds.climate.copernicus.eu/datasets/satellite-soil-moisture?tab=overview",
+        "https://github.com/WUR-AI/AgML-CY-Bench/blob/main/data_preparation/global_fpar_500m/README.md",
+        "https://agricultural-production-hotspots.ec.europa.eu/getDataDownload.php",
+        "https://agricultural-production-hotspots.ec.europa.eu/js/download.js",
+        "https://agricultural-production-hotspots.ec.europa.eu/export/rum/export.php?gaul_level=1&country_id=182&variable_name=Rainfall&class_name=Crop&variable_id=10&class_id=1&classesset_id=2&sensor_id=4"
+      ],
+      "limitations/gaps": [
+        "Current example raster unavailable despite positive discovery; numeric value and current physical size not verified.",
+        "Candidate 2,669,439-byte size, tile layout and prior preliminary lineage are historical claims, not revalidated here.",
+        "No cloud-native same-route access verified; federation must not be marked yes.",
+        "Full archive byte total, physical file count and immutable release unknown; 12 is one date's product count.",
+        "SPI descriptions still mention 2021 and WSI names/units differ between download descriptions and metadata; do not assume current encodings/baselines.",
+        "Release-specific lineage/rights for all legacy and derived products remain incompletely mapped.",
+        "Provider transition notice says WSI retains CHIRPS v2 until reprocessing planned Q1 2027; current methods docs expected Q2 2027.",
+        "Statistics CSV sensor_name is ECMWF-CHIRPS and response header asap-version is 7.0; current v9 and CHIRPS3 lineage cannot be transferred automatically from raster metadata.",
+        "CSV has no units column; mm interpretation uses provider rainfall indicator metadata and download documentation."
+      ],
+      "mapping_row": {
+        "release/provider": "JRC ASAP changing indicator archive; system v9, selected raster now final; tested CSV response identifies asap-version 7.0 (lineage unresolved)",
+        "format/preparation": "Anonymous generated UTF-8 CSV works; parse dates as dekad starts and join region IDs to relevant ASAP boundaries. GeoTIFF discovery works but returned sample 404; no current raster layout verified.",
+        "redistribution/conditions": "JRC reuse with acknowledgement; CHIRPS v3, AgERA5, C3S soil moisture and described FPAR have attribution evidence; blanket derived/legacy archive clearance unknown. Cite JRC 2025 v8 report and relevant upstream sources.",
+        "access": "Anonymous metadata 200 and Eswatini Crop Rainfall CSV 200; exact RAIN raster/directory 404. No login or access application.",
+        "federation": "no — cloud-native access not established and same-route actual byte retrieval failed",
+        "bytes/scope count/unit": "One Eswatini Crop Rainfall CSV: 419,686 bytes; 5,452 region-dekad records; 4 regions; labels 19890101–20261101. 12 indicator products for one dekad in discovery. Full archive bytes/file count unknown.",
+        "unknowns": "Current valid raster route, numeric rainfall observation, current object size/layout, immutable version, full manifest/bytes, complete lineage and redistribution rights. CSV version/source label mapping to v9; boundary vintage for this export."
+      },
+      "original_raster_question": "How much rainfall accumulated in the 0.05-degree grid cell containing longitude 36.82, latitude -1.28 during 21–31 October 2026, and is the published sample retrievable anonymously?",
+      "followup_review": {
+        "checked_at_utc": "2026-11-23T14:29:09.190615+00:00",
+        "previous_entry_sha256": "d77eddb02c53c11ff1bf257193e1bd6f9aabd82e648a88f9483bb74cd01da6ed",
+        "reviewed_entry_sha256": "285e71aba6e644cabaa6d9d4085e12405271c57cad2302c8fcbe9034495d0d74",
+        "scope": "Re-read complete revised isolated entry and compare new route, statistics quantities, caveats and structured citation against this reader's retained provider responses. No repeat data requests, no other repository inputs, no external schema validation.",
+        "outcome": "supported_with_preserved_limitations",
+        "checks": [
+          "Fallback URL exactly matches successful anonymous export request; 419686 bytes and 5452 rows match decoded CSV.",
+          "Failed TIFF removed from data assets and labelled unavailable in additional_links; current 404 and final-source discovery update are explicit.",
+          "Earlier TIFF size/layout/pixel claims explicitly marked as historical snapshot and superseded for live accessibility; not independently revalidated.",
+          "CSV ECMWF-CHIRPS sensor name and asap-version 7.0 lineage uncertainty preserved; no unsupported CHIRPS3 transfer.",
+          "Structured citation author list, year, title, publisher and DOI agree with provider Using ASAP data citation; schema correctness outside this entry-only test.",
+          "Existing statistics success and raster failure are kept separate."
+        ]
+      },
+      "card_id": "jrc-asap-indicators"
+    },
+    {
+      "entry_sha256": "dd52dc1c64805b9f1997e202cb1bdd1c9d4d0939cfd096bd3336ca774e485200",
+      "question": "What crop and rangeland conditions did ASAP report for Corrientes, Argentina for reference date 2026-11-01, which period does that mean, and is that period plausibly current on 23 November 2026?",
+      "outcome": "pass_with_limitations",
+      "observation": {
+        "sample": {
+          "asap0_id": "7",
+          "asap1_id": "416",
+          "asap0_name": "Argentina",
+          "asap1_name": "Corrientes",
+          "date": "2026-11-01",
+          "w_crop": "5",
+          "w_crop_na": "Warning level 2",
+          "w_crop_de": "At least 25% of the active area is affected by an anomaly for the indicator zNDVIc",
+          "w_crop_gr": "Warning group 2",
+          "w_range": "0",
+          "w_range_na": "No warning",
+          "w_range_de": "Season is active but no relevant anomalies are detected",
+          "w_range_gr": "No warning"
+        },
+        "csv_prefix_complete_rows": 7329,
+        "csv_prefix_decoded_bytes": 2097152,
+        "retrieval": "Anonymous HTTP 206 Range; ZIP local and central-directory parsing; raw DEFLATE prefix decoded with a 2 MiB output cap. No full archive expansion.",
+        "zip_response_bytes_total": 2228224,
+        "archive_sizes_bytes": {
+          "warnings_ts.zip": 48585499,
+          "warnings_l2_ts.zip": 56208203
+        },
+        "expanded_csv_sizes_bytes": {
+          "warnings_ts.csv": 900756369,
+          "warnings_l2_ts.csv": 965289119
+        },
+        "archive_member_count": 4,
+        "wfs_sorted_sample": {
+          "place": "Kasai, D.R. Congo",
+          "date": "2026-09-01",
+          "w_crop": 5,
+          "w_crop_na": "Warning level 2"
+        },
+        "last_modified": {
+          "warnings_ts.zip": "2026-11-21T14:47:07Z",
+          "warnings_l2_ts.zip": "2026-11-21T14:47:24Z"
+        }
+      },
+      "interpretation": {
+        "category": "Corrientes crop code 5 means Warning level 2 / Warning group 2, with at least 25% of active area affected by an anomaly according to the row description. Rangeland code 0 means No warning: active season without relevant anomalies. Numerical category codes are not an ordinal severity scale.",
+        "period": "Provider DateUtil.js maps 01 to days 01–10. Reference 2026-11-01 means 1–10 November 2026, not 1 November publication.",
+        "freshness": "Provider v9 notice explicitly says warnings for dekad D are published on morning of day 5 of D+1. Thus 1–10 November warnings are expected 15 November; 11–20 November warnings are expected 25 November. On 23 November the sampled Nov 1 period is consistent with latest expected release. This is an expectation check, not a complete enumeration or guarantee of update timeliness.",
+        "wfs": "The sorted date-descending WFS crop sample returned 2026-09-01, confirming that this route must not be assumed current merely because the archive has November rows.",
+        "versions": "Provider confirms Warning Explorer transition to v9 on 15 September 2026 and plans updated documentation in Q2 2027. Archive row uses zNDVIc; a UI transition does not establish precise archive algorithm or geometry lineage."
+      },
+      "evidence_urls": [
+        "https://agricultural-production-hotspots.ec.europa.eu/files/warnings_ts.zip",
+        "https://agricultural-production-hotspots.ec.europa.eu/files/warnings_l2_ts.zip",
+        "https://agricultural-production-hotspots.ec.europa.eu/download.php",
+        "https://agricultural-production-hotspots.ec.europa.eu/notification_v9.php",
+        "https://agricultural-production-hotspots.ec.europa.eu/wexplorer/js/DateUtil.js",
+        "https://data.jrc.ec.europa.eu/dataset/jrc-10112-10001",
+        "https://agricultural-production-hotspots.ec.europa.eu/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public:warning_gaul1_crop&count=1&outputFormat=application/json&sortBy=date%20D"
+      ],
+      "limitations/gaps": [
+        "Only a bounded level-1 CSV prefix was decoded; no complete history date extrema, row count, or geographical completeness was established.",
+        "Level-2 archive directory and sizes were verified; its CSV contents were not decoded.",
+        "Archive algorithm and boundary lineage remain unproven. Download-page boundary names and v9 geometry description cannot safely establish compatibility without further checks.",
+        "WFS tested one crop feature type; reason for stale date remains unknown.",
+        "Reference-date inference is verified by provider UI code; no assertion made about exact file publication time.",
+        "No external Climate Data Hub validation or authenticated access was performed."
+      ],
+      "mapping_row": {
+        "release/provider": "EU JRC ASAP mutable historical warnings; observed archive last-modified 2026-11-21; sample reference 2026-11-01; exact algorithm release unknown.",
+        "format/preparation": "Two ZIP archives, semicolon CSV + field dictionaries; decode row name/group alongside category code; convert full history to Parquet/GeoParquet for selective reads; separately obtain matching boundary geometry if needed.",
+        "redistribution/conditions": "Provider distribution record gives EC reuse notice: source acknowledgement required, retain individual notices, third-party intellectual property excluded; download page separately confirms attributed reuse. Geometry terms require separate review.",
+        "access": "Anonymous HTTPS and byte ranges verified; separate WFS small query works but returned older date.",
+        "federation": "No for complete historical archive: public/reusable route verified but ZIP CSV requires preparation for selective cloud analysis. WFS query support does not verify full historical federation.",
+        "bytes/scope count/unit": "104793702 compressed bytes across 2 archives / 4 members; 1866045488 expanded CSV bytes; 2 administrative levels, crop+rangeland; full row count unknown; test 7329 complete rows from 2097152-byte decoded level-1 prefix.",
+        "unknowns": "Full-history row count/date extent; exact algorithm and boundary lineage; stale WFS cause; current geometry join compatibility."
+      },
+      "card_id": "jrc-asap-warnings"
+    },
+    {
+      "entry_sha256": "dace615ed40e568baeb6752fa509b2d650608223e6f7611fd07c6da53ccf3dc2",
+      "tested_at": "2026-11-23T14:25:23.083337+00:00",
+      "question": "For the 2020 WorldPop reference, how many people does the release estimate in pastoral zones in Africa, and how many in Kenya?",
+      "outcome": "pass_with_metadata_gaps",
+      "observation": {
+        "Africa": {
+          "Zone": "Pastoral",
+          "worldPop": 87851024,
+          "gpwV4": 112723975
+        },
+        "Kenya": {
+          "GID_0": "KEN",
+          "COUNTRY": "Kenya",
+          "worldPop_agropastoral": 1983659,
+          "gpwV4_agropastoral": 2107240,
+          "worldPop_pastoral": 5925060,
+          "gpwV4_pastoral": 6433394
+        },
+        "unit": "estimated people (population counts)",
+        "period": "WorldPop reference raster year 2020; other inputs have temporal mismatches; CSV itself has no time column",
+        "samples": [
+          {
+            "name": "pastoralPopAfrica.csv",
+            "url": "https://osf.io/download/68a36d13ee68c5098eec452b/",
+            "http_status": 200,
+            "anonymous": true,
+            "bytes": 92,
+            "sha256": "611701d25e7f6e2b541de2ff48ac6df0a840ae4e2554780d2f7d1c93255ff5d6",
+            "rows": [
+              {
+                "Zone": "Agro-pastoral",
+                "worldPop": "114444155",
+                "gpwV4": "140534064"
+              },
+              {
+                "Zone": "Pastoral",
+                "worldPop": "87851024",
+                "gpwV4": "112723975"
+              }
+            ]
+          },
+          {
+            "name": "pastoral_combined_ghoa_0.csv",
+            "url": "https://osf.io/download/68a36d0c91681ff8017e4346/",
+            "http_status": 200,
+            "anonymous": true,
+            "bytes": 473,
+            "sha256": "4682d6fa735ddaf3f791e9b3e65dc458c827c2c5bdb75a23a2c0353a5679a2d8",
+            "rows": [
+              {
+                "GID_0": "ETH",
+                "COUNTRY": "Ethiopia",
+                "worldPop_agropastoral": "5825244",
+                "gpwV4_agropastoral": "8353541",
+                "worldPop_pastoral": "8859195",
+                "gpwV4_pastoral": "11473274"
+              },
+              {
+                "GID_0": "ERI",
+                "COUNTRY": "Eritrea",
+                "worldPop_agropastoral": "1039927",
+                "gpwV4_agropastoral": "1051657",
+                "worldPop_pastoral": "1304848",
+                "gpwV4_pastoral": "2026455"
+              },
+              {
+                "GID_0": "DJI",
+                "COUNTRY": "Djibouti",
+                "worldPop_agropastoral": "NA",
+                "gpwV4_agropastoral": "NA",
+                "worldPop_pastoral": "454456",
+                "gpwV4_pastoral": "542576"
+              },
+              {
+                "GID_0": "KEN",
+                "COUNTRY": "Kenya",
+                "worldPop_agropastoral": "1983659",
+                "gpwV4_agropastoral": "2107240",
+                "worldPop_pastoral": "5925060",
+                "gpwV4_pastoral": "6433394"
+              },
+              {
+                "GID_0": "SOM",
+                "COUNTRY": "Somalia",
+                "worldPop_agropastoral": "1761171",
+                "gpwV4_agropastoral": "1636465",
+                "worldPop_pastoral": "6782796",
+                "gpwV4_pastoral": "7382903"
+              },
+              {
+                "GID_0": "SSD",
+                "COUNTRY": "South Sudan",
+                "worldPop_agropastoral": "4207903",
+                "gpwV4_agropastoral": "4197792",
+                "worldPop_pastoral": "5136492",
+                "gpwV4_pastoral": "5412020"
+              },
+              {
+                "GID_0": "SDN",
+                "COUNTRY": "Sudan",
+                "worldPop_agropastoral": "14498861",
+                "gpwV4_agropastoral": "15856419",
+                "worldPop_pastoral": "10891398",
+                "gpwV4_pastoral": "13447710"
+              },
+              {
+                "GID_0": "UGA",
+                "COUNTRY": "Uganda",
+                "worldPop_agropastoral": "291538",
+                "gpwV4_agropastoral": "340898",
+                "worldPop_pastoral": "80134",
+                "gpwV4_pastoral": "109321"
+              }
+            ]
+          }
+        ]
+      },
+      "interpretation": "The WorldPop-based result is 87,851,024 estimated people in classified pastoral zones across Africa and 5,925,060 in Kenya. Pastoral is livestock-only arid production systems; agro-pastoral covers mixed rainfed arid or mixed irrigated systems within the selected arid/semi-arid mask. The workflow excludes urban areas, cells with population density above 180 people/km2, and cells without recorded livestock. It counts people residing in classified zones, not livestock, individually verified pastoral identity, seasonal presence or confidence bounds. GPWv4 gives alternative model-based estimates, not independent survey observations. Paper Methods p2 specifies WorldPop 2020 reference; p3 reproduces continental counts, p5 maps file semantics and zones (1 agro-pastoral, 2 pastoral); pp6,8 explain uncertainty and use limitations.",
+      "evidence_urls": [
+        "https://osf.io/download/68a36d13ee68c5098eec452b/",
+        "https://osf.io/download/68a36d0c91681ff8017e4346/",
+        "https://api.osf.io/v2/nodes/3sm4h/",
+        "https://www.nature.com/articles/s41597-026-08351-4",
+        "https://www.nature.com/articles/s41597-026-08351-4_reference.pdf",
+        "https://api.osf.io/v2/licenses/60bf992258510b0009a5a9a6/",
+        "https://doi.org/10.17605/OSF.IO/3SM4H",
+        "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/",
+        "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/68a36c88ee68c5098eec44fd/",
+        "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/68a36ccf65ef0b0bc2ec45af/",
+        "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/68a36cfc1d7ec5a020a3c36e/",
+        "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/68a36d3470f697ddc6a3c4a1/",
+        "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/68a36d3470f697ddc6a3c4a1/?page=2"
+      ],
+      "limitations/gaps": [
+        "Provider code-availability paragraph has an empty GitHub URL; reproducible code location remains unresolved.",
+        "OSF node copyright_holders contains an empty string. Dataset license relation and provider PDF clearly specify CC BY-NC 4.0.",
+        "Exact GPWv4 reference year and mixed input dates were not independently checked against Supplementary Table A; 2020 WorldPop reference is explicit.",
+        "No full raster downloaded or TIFF layout independently inspected during this CSV-sized test. Entry reports striped TIFF without overviews; this test does not newly corroborate those layout details.",
+        "NA in Djibouti agro-pastoral columns is a missing entry, not an observed zero; exact provider missing-value convention is not independently documented here.",
+        "The accepted article is marked Article in Press; its file-description paragraph has duplicate country-table wording and plot filenames that differ from current OSF inventory. Actual API files and decoded CSV determine current file scope.",
+        "Inventoried bytes are stored file sizes; converted sizes and unlocated code are unknown."
+      ],
+      "mapping_row": {
+        "release/provider_route": "Version 1.0 (2025), OSF 3sm4h; DOI 10.17605/OSF.IO/3SM4H; direct OSF downloads and recursive API inventories; descriptor published 2026-11-22.",
+        "cloud_format/preparation": "CSV samples are conventional comma-delimited text requiring whole-file parsing. Current inventory offers GeoTIFF, CSV, shapefile components and PNG; no COG/Parquet/Zarr route verified. Candidate says TIFF striped without overviews, not independently retested. Prepare COGs, GeoParquet/Parquet with preserved zone/source/year metadata before selective cloud access.",
+        "redistribution/conditions": "Provider labels dataset CC BY-NC 4.0: attributed non-commercial reproduction/adaptation/sharing; retain license/source notices and indicate modifications. Commercial or unrestricted redistribution not established. Article CC BY 4.0 does not replace dataset terms.",
+        "actual_access": "Anonymous HTTP 200 for both CSV downloads, metadata API, recursive storage inventory, license and paper/PDF. OSF redirects to temporary signed object URLs without user login; retain durable OSF URL, not expiring target.",
+        "federation": false,
+        "federation_reason": "Two independent blockers remain: no verified selective cloud format on the provider route (conversion required), and CC BY-NC 4.0 permits only attributed non-commercial reuse, not unrestricted/commercial federation or redistribution. A future prepared route must satisfy cloud format, applicable permission and anonymous accessibility together; anonymous access plus format alone is insufficient.",
+        "download_bytes/scope": {
+          "tested_data_bytes": 565,
+          "tested_data_files": 2,
+          "tested_data_rows_excluding_headers": 10,
+          "continental_csv_bytes": 92,
+          "ghoa_csv_bytes": 473,
+          "provider_inventory_bytes": 265349029,
+          "provider_inventory_count": 36,
+          "provider_inventory_units": "files: 2 TIFF + 10 CSV + 20 shapefile components representing 4 vector layers + 4 PNG",
+          "scope": "Recursive OSF osfstorage snapshot including plots, excluding external paper/supplements and unlocated code. 565 bytes is unique sample content, not cumulative network traffic; provider PDF separately fetched (3,120,720 bytes per copy)."
+        },
+        "unknowns": "Converted sizes; code repository; named copyright holder; independent TIFF layout/range test; exact GPWv4/input dates not checked in supplement; scope of future commercial permission."
+      },
+      "metadata_only_followup": {
+        "at": "2026-11-23T14:26:18.484607+00:00",
+        "previous_entry_sha256": "94a1f5cca98213fa954ca602ff2c124f4da7af53d128226f7f965a14a51c6e52",
+        "current_entry_sha256": "dace615ed40e568baeb6752fa509b2d650608223e6f7611fd07c6da53ccf3dc2",
+        "scope": "Re-read only final isolated candidate. DOI correction, citation string to object, and contact creator to producer. Same data URLs, lengths, checksums, category semantics and license; previous successful anonymous samples still support final entry. No network requests repeated. No schema or external CDH validation performed.",
+        "outcome": "pass; DOI finding resolved; other documented limitations remain"
+      },
+      "resolved_gaps": [
+        "Final candidate records verified dataset DOI 10.17605/OSF.IO/3SM4H; reference 28 and successful DOI resolution support it."
+      ],
+      "card_id": "pastoralist-population-africa"
+    }
+  ],
+  "local_profile_results": [
+    {
+      "card_id": "jrc-asap-indicators",
+      "profile": "CDH v0.5.0",
+      "exit_code": 1,
+      "diagnostics": "FAIL metadata/drafts/jrc-asap-indicators.yaml\n  /: must have required property 'license'\n  /contact/0/roles/0: must be equal to constant\n  /contact/0/roles/1: must be equal to constant\n  /contact/0/roles: must contain at least 1 valid item(s)\n  /contact/1/roles/0: must be equal to constant\n  /contact/1/roles: must contain at least 1 valid item(s)\n  /contact: must contain at least 1 valid item(s)\n  /: must have required property 'version' (profile)\n"
+    },
+    {
+      "card_id": "jrc-asap-warnings",
+      "profile": "CDH v0.5.0",
+      "exit_code": 1,
+      "diagnostics": "FAIL metadata/drafts/jrc-asap-warnings.yaml\n  /: must have required property 'version' (profile)\n"
+    },
+    {
+      "card_id": "jrc-asap-crop-calendars",
+      "profile": "CDH v0.5.0",
+      "exit_code": 1,
+      "diagnostics": "FAIL metadata/drafts/jrc-asap-crop-calendars.yaml\n  /: must have required property 'version' (profile)\n"
+    },
+    {
+      "card_id": "pastoralist-population-africa",
+      "profile": "CDH v0.5.0",
+      "exit_code": 1,
+      "diagnostics": "FAIL metadata/drafts/pastoralist-population-africa.yaml\n  /contact/0/roles/0: must be equal to constant\n  /contact/0/roles/1: must be equal to constant\n  /contact/0/roles: must contain at least 1 valid item(s)\n  /contact/1/roles/0: must be equal to constant\n  /contact/1/roles: must contain at least 1 valid item(s)\n  /contact: must contain at least 1 valid item(s)\n"
+    }
+  ],
+  "author_warning_route_checks": [
+    {
+      "url": "https://agricultural-production-hotspots.ec.europa.eu/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Awarning_crop&count=1&outputFormat=application%2Fjson&sortBy=date+D",
+      "status": 200,
+      "properties": {
+        "asap0_id": 157,
+        "asap1_id": 10125,
+        "asap0_name": "D.R. Congo",
+        "asap1_name": "Kasai",
+        "w_crop": 5,
+        "w_crop_na": "Warning level 2",
+        "w_crop_de": "At least 25% of the active area is affected by an anomaly for the indicator zNDVIc",
+        "w_crop_gr": 2,
+        "date": "2026-09-01"
+      }
+    },
+    {
+      "url": "https://agricultural-production-hotspots.ec.europa.eu/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Awarning_gaul1_crop&count=1&outputFormat=application%2Fjson&sortBy=date+D",
+      "status": 200,
+      "properties": {
+        "asap0_id": 157,
+        "asap1_id": 10125,
+        "asap0_name": "D.R. Congo",
+        "asap1_name": "Kasai",
+        "w_crop": 5,
+        "w_crop_na": "Warning level 2",
+        "w_crop_de": "At least 25% of the active area is affected by an anomaly for the indicator zNDVIc",
+        "w_crop_gr": 2,
+        "date": "2026-09-01"
+      }
+    },
+    {
+      "url": "https://agricultural-production-hotspots.ec.europa.eu/public/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=public%3Awarning_gaul2_crop&count=1&outputFormat=application%2Fjson&sortBy=date+D",
+      "status": 200,
+      "properties": {
+        "asap0_id": 208,
+        "asap2_id": 4064,
+        "asap0_name": "Australia",
+        "asap2_name": "Esperance (S)",
+        "w_crop": 10,
+        "w_crop_na": "No warning with exceptional conditions",
+        "w_crop_de": "Season is active but no relevant negative anomalies are detected and at least 25% of the active area is affected by a positive anomaly for the indicator zNDVIc",
+        "w_crop_gr": 0,
+        "date": "2026-09-01"
+      }
+    },
+    {
+      "route": "Explorer-generated /ows, reference_date:2026-11-01",
+      "properties": {
+        "asap0_id": 157,
+        "asap1_id": 10125,
+        "asap0_name": "D.R. Congo",
+        "asap1_name": "Kasai",
+        "w_crop": 5,
+        "w_crop_na": "Warning level 2",
+        "w_crop_de": "At least 25% of the active area is affected by an anomaly for the indicator zNDVIc",
+        "w_crop_gr": 2,
+        "date": "2026-09-01"
+      }
+    }
+  ],
+  "pastoral_osf_manifest": [
+    {
+      "materialized_path": "/Plots/pastoral_zones.png",
+      "size": 359583,
+      "download": "https://osf.io/download/6a79e39cecdff06d476f6c92/",
+      "current_version": 1,
+      "date_modified": "2026-08-10T14:43:40.829469"
+    },
+    {
+      "materialized_path": "/Plots/subnational_worldpop_gpwv4_by_zone.png",
+      "size": 167684,
+      "download": "https://osf.io/download/6a79e3b180461585a96f6dde/",
+      "current_version": 1,
+      "date_modified": "2026-08-10T14:44:01.285441"
+    },
+    {
+      "materialized_path": "/Plots/results_comparison_plot.png",
+      "size": 201894,
+      "download": "https://osf.io/download/6a79e3b7869c81078209e285/",
+      "current_version": 1,
+      "date_modified": "2026-08-10T14:44:07.277761"
+    },
+    {
+      "materialized_path": "/Plots/pastoral_all_maps_combined.png",
+      "size": 1306676,
+      "download": "https://osf.io/download/6a79e40c3f84ae36a19ae6fb/",
+      "current_version": 1,
+      "date_modified": "2026-08-10T14:45:32.669134"
+    },
+    {
+      "materialized_path": "/Raster_data/pastoralPop_gpwV4.tif",
+      "size": 17095845,
+      "download": "https://osf.io/download/8wrdn/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:11:52.820573"
+    },
+    {
+      "materialized_path": "/Raster_data/pastoralPop_worldPop.tif",
+      "size": 20600571,
+      "download": "https://osf.io/download/vj5fc/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:11:53.629637"
+    },
+    {
+      "materialized_path": "/Tabular_data/west_africa_top_pastoral.csv",
+      "size": 287,
+      "download": "https://osf.io/download/68a36d0c70f697ddc6a3c497/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:28.230986"
+    },
+    {
+      "materialized_path": "/Tabular_data/pastoral_combined_ghoa_0.csv",
+      "size": 473,
+      "download": "https://osf.io/download/68a36d0c91681ff8017e4346/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:28.400668"
+    },
+    {
+      "materialized_path": "/Tabular_data/east_africa_top_agropastoral.csv",
+      "size": 324,
+      "download": "https://osf.io/download/4eykw/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:31.514748"
+    },
+    {
+      "materialized_path": "/Tabular_data/pastoral_combined_countries_0.csv",
+      "size": 2474,
+      "download": "https://osf.io/download/68a36d10a703d7ad2bec469f/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:32.102509"
+    },
+    {
+      "materialized_path": "/Tabular_data/pastoral_combined_countries_1.csv",
+      "size": 49746,
+      "download": "https://osf.io/download/68a36d12e029ce000eb6f627/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:34.205639"
+    },
+    {
+      "materialized_path": "/Tabular_data/pastoralPopAfrica.csv",
+      "size": 92,
+      "download": "https://osf.io/download/68a36d13ee68c5098eec452b/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:35.776288"
+    },
+    {
+      "materialized_path": "/Tabular_data/west_africa_top_agropastoral.csv",
+      "size": 291,
+      "download": "https://osf.io/download/68a36d15301fcf05bf9bea47/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:37.113403"
+    },
+    {
+      "materialized_path": "/Tabular_data/southern_africa_top_agropastoral.csv",
+      "size": 311,
+      "download": "https://osf.io/download/vk5q6/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:38.601484"
+    },
+    {
+      "materialized_path": "/Tabular_data/southern_africa_top_pastoral.csv",
+      "size": 297,
+      "download": "https://osf.io/download/68a36d181d7ec5a020a3c37b/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:40.247361"
+    },
+    {
+      "materialized_path": "/Tabular_data/east_africa_top_pastoral.csv",
+      "size": 295,
+      "download": "https://osf.io/download/68a36d1ae550eaf3859bea14/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:12:42.435438"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_0.shx",
+      "size": 540,
+      "download": "https://osf.io/download/f59b7/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:13:46.639542"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_0.cpg",
+      "size": 5,
+      "download": "https://osf.io/download/68a36d5d7c540c281bb6f57c/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:13:49.709576"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_0.shp",
+      "size": 39339084,
+      "download": "https://osf.io/download/hq29c/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:02.311051"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_1.shx",
+      "size": 6932,
+      "download": "https://osf.io/download/6zu3h/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:06.643720"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_0.dbf",
+      "size": 5167,
+      "download": "https://osf.io/download/68a36d7265ef0b0bc2ec45cf/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:10.222838"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_1.prj",
+      "size": 145,
+      "download": "https://osf.io/download/68a36d75c8388d8872b6f5e5/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:13.486089"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_1.shp",
+      "size": 73314408,
+      "download": "https://osf.io/download/68a36d80daf283767b7e42cd/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:24.727260"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_1.shx",
+      "size": 6932,
+      "download": "https://osf.io/download/bqawk/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:27.458029"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_1.cpg",
+      "size": 5,
+      "download": "https://osf.io/download/68a36d86afe569809f9beaf0/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:30.147363"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_1.cpg",
+      "size": 5,
+      "download": "https://osf.io/download/n87w4/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:33.407506"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_0.shx",
+      "size": 540,
+      "download": "https://osf.io/download/jp7nz/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:36.062420"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_1.shp",
+      "size": 73314408,
+      "download": "https://osf.io/download/68a36d8f1cf160794f9bebdd/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:39.591610"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_1.dbf",
+      "size": 114662,
+      "download": "https://osf.io/download/des9q/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:42.469034"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_1.dbf",
+      "size": 114662,
+      "download": "https://osf.io/download/839rv/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:45.267493"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_0.shp",
+      "size": 39339084,
+      "download": "https://osf.io/download/sjgdq/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:48.030357"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_0.cpg",
+      "size": 5,
+      "download": "https://osf.io/download/68a36d987c540c281bb6f590/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:48.674163"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_1.prj",
+      "size": 145,
+      "download": "https://osf.io/download/dvya2/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:50.872294"
+    },
+    {
+      "materialized_path": "/Vector_data/pastoral_countries_0.prj",
+      "size": 145,
+      "download": "https://osf.io/download/zv6g3/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:51.271858"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_0.dbf",
+      "size": 5167,
+      "download": "https://osf.io/download/68a36d9d6334561041b6f721/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:53.686732"
+    },
+    {
+      "materialized_path": "/Vector_data/agropastoral_countries_0.prj",
+      "size": 145,
+      "download": "https://osf.io/download/uyfrs/",
+      "current_version": 1,
+      "date_modified": "2025-08-18T18:14:54.279018"
+    }
+  ]
+}

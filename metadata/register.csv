@@ -166,3 +166,4 @@ worldpop-api-v3-mcp,assets,atlas-hub,service,draft_with_gaps,drafts/worldpop-api
 jrc-asap-indicators,assets,dataset,dataset,draft_with_gaps,drafts/jrc-asap-indicators.yaml,https://agricultural-production-hotspots.ec.europa.eu/download.php,not requested
 jrc-asap-warnings,assets,dataset,dataset,draft_with_gaps,drafts/jrc-asap-warnings.yaml,https://data.jrc.ec.europa.eu/dataset/jrc-10112-10001,not requested
 jrc-asap-crop-calendars,assets,dataset,dataset,draft_with_gaps,drafts/jrc-asap-crop-calendars.yaml,https://data.jrc.ec.europa.eu/dataset/jrc-10112-10003,not requested
+pastoralist-population-africa,assets,dataset,dataset,draft_with_gaps,drafts/pastoralist-population-africa.yaml,https://osf.io/3sm4h/,not requested

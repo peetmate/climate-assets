@@ -5,15 +5,15 @@
     "version": "0.1-draft",
     "generated": "2026-07-23",
     "source": "Collated from internal Alliance Slack docs (Assets and Methods lists)",
-    "entry_count": 167,
+    "entry_count": 168,
     "counts": {
       "by_collection": {
-        "assets": 144,
+        "assets": 145,
         "methods": 23
       },
       "by_type": {
         "atlas-hub": 45,
-        "dataset": 34,
+        "dataset": 35,
         "media": 10,
         "model": 4,
         "publication": 46,
@@ -21,7 +21,7 @@
       },
       "by_access": {
         "login": 11,
-        "open": 129,
+        "open": 130,
         "paywall": 17,
         "request": 2,
         "unknown": 8
@@ -34,7 +34,7 @@
         "Emissions & mitigation": 16,
         "Hazards & impacts": 29,
         "Land, soil & ecosystems": 28,
-        "Population & exposure": 9,
+        "Population & exposure": 10,
         "Production & yields": 19,
         "Socio-economic & gender": 7,
         "Weather & forecasting": 7
@@ -8545,23 +8545,23 @@
         "early-warning",
         "global"
       ],
-      "notes": "Checked 2026-11-19. Select indicator/date and inspect source and processing level through getIndicatorsInfo. Level 0 denotes final processing; recent data may be revised. Rainfall for 21–31 October 2026 was a CHIRPS v3 Preliminary / AgERA5 Final blend. Legacy manual filenames and some SPI/WSI description years are stale; use returned locations and file metadata. Full archive bytes and file count unknown. Provider notice permits reuse of JRC data with acknowledgement, but component-specific upstream redistribution terms are not fully reconciled.",
+      "notes": "Checked 2026-11-23. CHIRPS v3, AgERA5 and Copernicus soil-moisture inputs identify CC BY 4.0; older JRC-authored FPAR card also states CC BY. Complete derived/legacy redistribution coverage remains unresolved. Discovery now marks October rainfall final, but its advertised TIFF returns HTTP 404. Working Eswatini statistics CSV is linked; its ECMWF-CHIRPS label and version 7.0 header leave input lineage unconfirmed. Do not apply raster-discovery provenance to that export. WSI retains CHIRPS v2 pending Q1 2027 reprocessing according to the v9 notice. Full archive size/file count unknown. JRC requests the v8 warning-classification report citation; this is not a dataset DOI.",
       "hosting": {
         "format": "varies",
-        "format_note": "CSV statistics, GeoTIFF rasters and legacy ENVI image/header pairs. Sample rainfall TIFF allows tiled range reads but has no overviews; no blanket COG/Zarr claim. Select products before conversion/rehosting.",
+        "format_note": "Mixed CSV, GeoTIFF and legacy ENVI products. A tiled rainfall range read succeeded on 2026-11-19, but the advertised file returns 404 on 2026-11-23. Current statistics CSV works; conversion needed for selective tabular access. No blanket cloud-format claim.",
         "format_source": "https://agricultural-production-hotspots.ec.europa.eu/getIndicatorsInfo.php?dekad=20261021",
         "rights": "varies",
-        "rights_note": "JRC reuse notice covers JRC data with source acknowledgement. Inputs include CHIRPS, AgERA5, BOKU FPAR, WSI and Copernicus soil moisture; release-specific upstream redistribution conditions remain partly unknown.",
+        "rights_note": "CHIRPS v3, AgERA5 and C3S soil moisture identify CC BY 4.0; older JRC-authored FPAR card also states CC BY 4.0. JRC download notice permits acknowledged reuse of its data. Release-specific coverage for current FPAR, derived SPI/WSI/gapfilled products and legacy ECMWF holdings remains unresolved; no blanket archive licence assigned.",
         "rights_source": "https://agricultural-production-hotspots.ec.europa.eu/download.php",
         "data_access": "anonymous",
-        "access_note": "Anonymous HTTP 206 raster range requests and actual rainfall pixel decode succeeded. Public statistics form and filtered discovery endpoint need no key. Availability varies by indicator.",
-        "access_source": "https://agricultural-production-hotspots.ec.europa.eu/data/indicators_rain/rain/rain_20261021.tif"
+        "access_note": "Anonymous statistics CSV read verified 2026-11-23. Previously successful 20261021 rainfall TIFF now returns HTTP 404 despite discovery advertising it. Access varies by route; no authentication gate established.",
+        "access_source": "https://agricultural-production-hotspots.ec.europa.eu/export/rum/export.php?gaul_level=1&country_id=182&variable_name=Rainfall&class_name=Crop&variable_id=10&class_id=1&classesset_id=2&sensor_id=4"
       },
       "footprint": {
         "scope": "release",
         "source": "https://agricultural-production-hotspots.ec.europa.eu/download.php",
         "checked": "2026-11-19",
-        "note": "Complete changing raster archive plus generated statistics: stored bytes and physical file count unknown. The 2026-10-21 discovery response listed 12 indicator products, not 12 files for the full archive. Sample rainfall file is 2,669,439 bytes; excluded from any release-total claim."
+        "note": "Complete changing raster archive plus generated statistics: stored bytes and physical file count unknown. The 2026-10-21 discovery response listed 12 indicator products, not 12 files for the full archive. Sample rainfall file is 2,669,439 bytes; excluded from any release-total claim. Rainfall sample size above is historical (2026-11-19); file unavailable 2026-11-23. A working country-statistics export was 419,686 bytes; no full-archive extrapolation."
       },
       "type": "dataset",
       "source": "European Commission, Joint Research Centre",
@@ -8598,6 +8598,10 @@
         {
           "label": "Indicator service manual",
           "url": "https://agricultural-production-hotspots.ec.europa.eu/files/Indicator_info_service_2025_01_16.pdf"
+        },
+        {
+          "label": "Working Eswatini crop rainfall statistics",
+          "url": "https://agricultural-production-hotspots.ec.europa.eu/export/rum/export.php?gaul_level=1&country_id=182&variable_name=Rainfall&class_name=Crop&variable_id=10&class_id=1&classesset_id=2&sensor_id=4"
         }
       ]
     },
@@ -8626,7 +8630,7 @@
         "rangeland",
         "global"
       ],
-      "notes": "Checked 2026-11-19. Two historical ZIP/CSV archives total 104,794,226 bytes; expanded CSVs alone total 1,866,117,950 bytes. Read warning names/groups with codes: code 5 can mean Warning level 2; off-season and insufficient-area states are not drought severity. Tested sorted WFS crop layers returned 1 September 2026 while archives include 1 November 2026: check dates before operational use. Provider version cues conflict (HTTP asap-version 7.0, manual v8.0, website announces Warning Explorer v9); exact archive algorithm version unknown. Download tables covered by EC attribution reuse notice; boundary geometry terms separate.",
+      "notes": "Checked 2026-11-23. Two historical ZIP/CSV archives total 104,793,702 bytes; expanded CSVs alone total 1,866,045,488 bytes. Read warning names/groups with codes: code 5 can mean Warning level 2; off-season and insufficient-area states are not drought severity. Tested sorted WFS crop layers returned 1 September 2026 while archives include 1 November 2026: check dates before operational use. Provider version cues conflict (HTTP asap-version 7.0, manual v8.0, website announces Warning Explorer v9); exact archive algorithm version unknown. Download tables covered by EC attribution reuse notice; boundary geometry terms separate. Rechecked 2026-11-23: three sorted public WFS crop layers still returned 2026-09-01. The Explorer-generated root /ows route with reference_date:2026-11-01 also returned 2026-09-01. Explorer advertises reference date 2026-11-01; ZIP prefixes include that date. Under the v9 five-day latency policy, warnings for 1–10 November are expected on 15 November and 11–20 November on 25 November, so the archive sample is consistent with the expected latest period on 23 November. This does not explain stale WFS. Version 9 system transition is confirmed for 2026-09-15, but exact file algorithm/boundary lineage is not. Latest-method documentation is planned for Q2 2027. Do not equate mutable file modification time with observation date or assign a dataset version from an HTTP header.",
       "hosting": {
         "format": "convert",
         "format_note": "Primary complete-history delivery is ZIP-compressed CSV; convert to Parquet or GeoParquet for selective archive reads. WFS supports small current-layer queries but is a separate, dated delivery with no verified full history.",
@@ -8640,12 +8644,12 @@
       },
       "footprint": {
         "scope": "release",
-        "bytes": 104794226,
+        "bytes": 104793702,
         "count": 2,
         "unit": "ZIP archives",
         "source": "https://agricultural-production-hotspots.ec.europa.eu/download.php",
-        "checked": "2026-11-19",
-        "note": "Dated snapshot of warnings_ts.zip (48,585,446 bytes) and warnings_l2_ts.zip (56,208,780 bytes), both last modified 2026-11-14. Each contains one CSV and one field dictionary: four members total. Expanded CSV sizes: 900,764,104 and 965,353,846 bytes. Excludes WFS geometry, administrative boundaries, expert hotspots and future updates."
+        "checked": "2026-11-23",
+        "note": "Dated snapshot of warnings_ts.zip (48,585,499 bytes) and warnings_l2_ts.zip (56,208,203 bytes), both last modified 2026-11-21. Each contains one CSV and one field dictionary: four members total. Expanded CSV sizes: 900,756,369 and 965,289,119 bytes. Excludes WFS geometry, administrative boundaries, expert hotspots and future updates."
       },
       "type": "dataset",
       "source": "European Commission, Joint Research Centre",
@@ -8714,7 +8718,7 @@
         "phenology",
         "global"
       ],
-      "notes": "Checked 2026-11-19. Two ZIPs total 29,664 bytes and contain two semicolon-delimited CSVs plus two dictionaries. National table has 287 rows; subnational table 3,068. Dekads run 1–36 each year; windows may cross December–January. Use asap0_id for national boundaries and asap1_id for subnational boundaries; download-page prose mislabels the second ZIP and join field. File dictionaries and JRC catalogue resolve the mismatch. These are typical, selectively matched calendars, not observed planting dates for a specific year. Dataset version, reference period and preferred update cadence remain unknown.",
+      "notes": "Checked 2026-11-19. Two ZIPs total 29,664 bytes and contain two semicolon-delimited CSVs plus two dictionaries. National table has 287 rows; subnational table 3,068. Dekads run 1–36 each year; windows may cross December–January. Use asap0_id for national boundaries and asap1_id for subnational boundaries; download-page prose mislabels the second ZIP and join field. File dictionaries and JRC catalogue resolve the mismatch. These are typical, selectively matched calendars, not observed planting dates for a specific year. Dataset version, reference period and preferred update cadence remain unknown. Provider follow-up 2026-11-23: JRC catalogue explicitly gives irregular update frequency. The 2018 methods report documents 2013–2016 smoothed-NDVI phenology; this does not establish the current files reference period or a current maintenance schedule.",
       "hosting": {
         "format": "convert",
         "format_note": "Two ZIP-compressed CSV tables with field dictionaries. Unpack and convert to Parquet for selective access; GeoParquet additionally requires separately licensed matching boundary geometry.",
@@ -8770,6 +8774,91 @@
         {
           "label": "Subnational calendars ZIP",
           "url": "https://agricultural-production-hotspots.ec.europa.eu/files/crop_calendar_gaul1.zip"
+        }
+      ]
+    },
+    {
+      "id": "pastoralist-population-africa",
+      "title": "Pastoralist and agro-pastoralist population distribution across Africa",
+      "url": "https://osf.io/3sm4h/",
+      "description": "Modelled pastoralist and agro-pastoralist population estimates for Africa, combining aridity, livestock production systems and gridded population. Includes WorldPop- and GPWv4-based 1 km rasters, administrative summaries and tables. Useful for broad exposure analysis; does not measure seasonal mobility.",
+      "themes": [
+        "Population & exposure",
+        "Production & yields"
+      ],
+      "date": "2025-08-18",
+      "ongoing": false,
+      "region": "Africa; 54 countries described",
+      "spatial_resolution": "1 km rasters; national and subnational summaries",
+      "temporal_coverage": "2020 reference population grid; mixed-year inputs; static estimate",
+      "licence": "CC-BY-NC-4.0",
+      "reusable": false,
+      "tags": [
+        "pastoralism",
+        "agro-pastoralism",
+        "population",
+        "livestock",
+        "africa",
+        "exposure"
+      ],
+      "notes": "Verified 2026-11-23. OSF citation names Version 1.0 (2025); Scientific Data descriptor published 2026-11-22. Dataset CC BY-NC 4.0 differs from paper CC BY 4.0. Estimates identify populations within classified livelihood zones, not individually verified pastoralists. Prefer country/subnational use; do not use for seasonal movement or stocking rates. Input-year differences and classification thresholds limit interpretation. Paper code-availability field has an empty GitHub link; code route and copyright holder remain unconfirmed.",
+      "hosting": {
+        "format": "convert",
+        "format_note": "Inspected WorldPop TIFF is striped, untiled, with no overviews. CSV tables and shapefile components also need conversion for selective cloud-format access.",
+        "format_source": "https://osf.io/download/vj5fc/",
+        "rights": "limited",
+        "rights_note": "Dataset CC BY-NC 4.0 permits attributed non-commercial reuse; unrestricted or commercial rehosting requires separate permission. Article CC BY 4.0 does not override data terms.",
+        "rights_source": "https://api.osf.io/v2/licenses/60bf992258510b0009a5a9a6/",
+        "data_access": "anonymous",
+        "access_note": "OSF API file listing, two CSVs and WorldPop TIFF downloaded without credentials. Browser-tool 403 on landing page did not apply to these data requests.",
+        "access_source": "https://osf.io/download/68a36d13ee68c5098eec452b/"
+      },
+      "footprint": {
+        "scope": "release",
+        "bytes": 265349029,
+        "count": 36,
+        "unit": "files",
+        "source": "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/",
+        "checked": "2026-11-23",
+        "note": "Recursive OSF storage snapshot: 2 TIFFs, 10 CSVs, 20 shapefile components (4 layers) and 4 PNG plots. Includes plots; excludes external paper/supplements and any unlocated code. No converted-size estimate."
+      },
+      "type": "dataset",
+      "source": "University of Edinburgh",
+      "access": "open",
+      "collection": "assets",
+      "section": "Population and livelihoods",
+      "shared_by": "",
+      "date_added": "2026-11-23",
+      "image": "images/pastoralist-population-africa.jpg",
+      "organisations": [
+        "International Livestock Research Institute"
+      ],
+      "lead_contact": {
+        "name": "John Mutua",
+        "affiliation": "University of Edinburgh",
+        "email": "john.mutua@ed.ac.uk"
+      },
+      "data_availability": "Open data",
+      "links": [
+        {
+          "label": "Scientific Data descriptor (2026-11-22)",
+          "url": "https://www.nature.com/articles/s41597-026-08351-4"
+        },
+        {
+          "label": "Repository metadata API",
+          "url": "https://api.osf.io/v2/nodes/3sm4h/"
+        },
+        {
+          "label": "File inventory API",
+          "url": "https://api.osf.io/v2/nodes/3sm4h/files/osfstorage/"
+        },
+        {
+          "label": "Dataset CC BY-NC 4.0 terms",
+          "url": "https://api.osf.io/v2/licenses/60bf992258510b0009a5a9a6/"
+        },
+        {
+          "label": "Dataset DOI",
+          "url": "https://doi.org/10.17605/OSF.IO/3SM4H"
         }
       ]
     }

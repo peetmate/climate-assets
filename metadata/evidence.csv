@@ -638,3 +638,18 @@ jrc-asap-crop-calendars,"Provider scope, access routes and reuse notice",https:/
 jrc-asap-crop-calendars,Distribution descriptions and attribution policy,https://agricultural-production-hotspots.ec.europa.eu/download.php,200,ASAP downloads,2026-11-19
 jrc-asap-crop-calendars,Observed distribution metadata and anonymous decoded sample; see local review,https://agricultural-production-hotspots.ec.europa.eu/files/crop_calendar_gaul0.zip,200,crop_calendar_gaul0.zip,2026-11-19
 jrc-asap-crop-calendars,Observed distribution metadata and anonymous decoded sample; see local review,https://agricultural-production-hotspots.ec.europa.eu/files/crop_calendar_gaul1.zip,200,crop_calendar_gaul1.zip,2026-11-19
+jrc-asap-indicators,CHIRPS v3 terms,https://chc.ucsb.edu/data/chirps3,200,CHIRPS v3 terms,2026-11-23
+jrc-asap-indicators,AgERA5 CC BY metadata,https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators?tab=overview,200,AgERA5 CC BY metadata,2026-11-23
+jrc-asap-indicators,Soil moisture CC BY metadata,https://cds.climate.copernicus.eu/datasets/satellite-soil-moisture?tab=overview,200,Soil moisture CC BY metadata,2026-11-23
+jrc-asap-indicators,JRC-authored FPAR data card,https://github.com/WUR-AI/AgML-CY-Bench/blob/main/data_preparation/global_fpar_500m/README.md,200,JRC-authored FPAR data card,2026-11-23
+jrc-asap-indicators,Provider citation and general data terms,https://agricultural-production-hotspots.ec.europa.eu/download.php,200,Provider citation and general data terms,2026-11-23
+jrc-asap-indicators,v9 source changes and consolidation,https://agricultural-production-hotspots.ec.europa.eu/notification_v9.php,200,v9 source changes and consolidation,2026-11-23
+jrc-asap-warnings,Reference date interval mapping,https://agricultural-production-hotspots.ec.europa.eu/wexplorer/js/DateUtil.js,200,Reference date interval mapping,2026-11-23
+jrc-asap-warnings,Publication latency policy,https://agricultural-production-hotspots.ec.europa.eu/notification_v9.php,200,Publication latency policy,2026-11-23
+pastoralist-population-africa,Dataset metadata,https://api.osf.io/v2/nodes/3sm4h/,200,Dataset metadata,2026-11-23
+pastoralist-population-africa,Dataset terms,https://api.osf.io/v2/licenses/60bf992258510b0009a5a9a6/,200,Dataset terms,2026-11-23
+pastoralist-population-africa,Actual continental sample,https://osf.io/download/68a36d13ee68c5098eec452b/,200,Actual continental sample,2026-11-23
+jrc-asap-indicators,Advertised rainfall TIFF now unavailable,https://agricultural-production-hotspots.ec.europa.eu/data/indicators_rain/rain/rain_20261021.tif,404,Advertised rainfall TIFF now unavailable,2026-11-23
+jrc-asap-indicators,Anonymous statistics fallback,https://agricultural-production-hotspots.ec.europa.eu/export/rum/export.php?gaul_level=1&country_id=182&variable_name=Rainfall&class_name=Crop&variable_id=10&class_id=1&classesset_id=2&sensor_id=4,200,Anonymous statistics fallback,2026-11-23
+jrc-asap-warnings,Updated warning ZIP directory and CSV prefix,https://agricultural-production-hotspots.ec.europa.eu/files/warnings_ts.zip,206,Updated warning ZIP directory and CSV prefix,2026-11-23
+pastoralist-population-africa,Dataset DOI resolves to intended OSF record,https://doi.org/10.17605/OSF.IO/3SM4H,200,Dataset DOI resolves to intended OSF record,2026-11-23

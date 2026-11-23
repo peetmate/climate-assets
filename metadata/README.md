@@ -59,6 +59,10 @@ Seven prior questions were resolved and 16 additional unknowns logged, leaving 5
 
 [ASAP provider review and entry-only tests](usability/2026-11-19-asap.md) cover three additions: indicators, automatic warnings and crop calendars. Each has federated metadata, access/format/rights badges and scoped footprint information. Calendar and warning archive totals are verified; full indicator archive bytes and file count remain unknown. Release and licensing gaps remain explicit. These additions bring the dataset-card count to 34; earlier cohort results above retain their original scopes. Validation stayed local.
 
+## Provider follow-up, 23 November 2026
+
+[ASAP gap reconciliation and pastoral-population addition](usability/2026-11-23-provider-follow-up.md) closed two of eleven original ASAP questions and narrowed five. A new broken rainfall-file route leaves ten open ASAP fields; a working statistics fallback is now documented. Added the African pastoral-population dataset with its separate CC BY-NC licence, full 36-file manifest and federated metadata. Three fresh readers interpreted actual observations; indicator raster failure is recorded separately. Catalogue now has 35 dataset cards. All validation stayed local.
+
 ## Methods and tools
 
 The profile supports datasets, software, services and documents. ChooseGCM provides a worked software example with its package licence and the citation requested by its authors. WFP HumanitarianDataCube describes a STAC service with independently licensed collections. A methods paper can use document. Record which implementation, publication or endpoint was selected whenever a card describes several.

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
-# Federated inventory draft; unknowns logged, validation local only.
+# Federated inventory draft; validation local only.
 cdh_schema_version: v0.5.0
 extensions:
 - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
@@ -22,10 +22,10 @@ cdh:
   - climate
   - agricultural-production
 created: '2026-11-19'
-updated: '2026-11-19'
+updated: '2026-11-23'
 access: public
-note: 'Checked 2026-11-19. Two historical ZIP/CSV archives total 104,794,226 bytes; expanded CSVs alone total
-  1,866,117,950 bytes. Read warning names/groups with codes: code 5 can mean Warning level 2; off-season and
+note: 'Checked 2026-11-23. Two historical ZIP/CSV archives total 104,793,702 bytes; expanded CSVs alone total
+  1,866,045,488 bytes. Read warning names/groups with codes: code 5 can mean Warning level 2; off-season and
   insufficient-area states are not drought severity. Tested sorted WFS crop layers returned 1 September 2026
   while archives include 1 November 2026: check dates before operational use. Provider version cues conflict
   (HTTP asap-version 7.0, manual v8.0, website announces Warning Explorer v9); exact archive algorithm version
@@ -34,31 +34,39 @@ note: 'Checked 2026-11-19. Two historical ZIP/CSV archives total 104,794,226 byt
   WFS supports small current-layer queries but is a separate, dated delivery with no verified full history.
   European Commission reuse notice: acknowledge the source and retain notices. Applies to the JRC-distributed
   tables; third-party materials and separately downloaded administrative boundaries require their own terms.
-  The technical report licence is not substituted for data terms. Dated snapshot of warnings_ts.zip (48,585,446
-  bytes) and warnings_l2_ts.zip (56,208,780 bytes), both last modified 2026-11-14. Each contains one CSV and
-  one field dictionary: four members total. Expanded CSV sizes: 900,764,104 and 965,353,846 bytes. Excludes
+  The technical report licence is not substituted for data terms. Dated snapshot of warnings_ts.zip (48,585,499
+  bytes) and warnings_l2_ts.zip (56,208,203 bytes), both last modified 2026-11-21. Each contains one CSV and
+  one field dictionary: four members total. Expanded CSV sizes: 900,756,369 and 965,289,119 bytes. Excludes
   WFS geometry, administrative boundaries, expert hotspots and future updates. Download a ZIP normally, or
   use anonymous HTTP Range to read its ZIP directory, embedded readme and a small CSV prefix. CSV uses semicolons.
   Fields: asap0_id/asap1_id (and asap2_id for level 2), place names, date, w_crop and w_range plus _na name,
   _de description and _gr group. For a concrete question choose a row, report place/date and interpret its
   code using that same row name/group; numerical code is not severity rank. Current dictionaries retain zNDVIc
   terminology even though the v8 manual describes FPAR: exact algorithm lineage requires provider clarification.
-  Dates identify warning reference dates; exact ten-day interval endpoints remain unconfirmed. Full archive
-  row counts are unknown. Full CSV date range was not enumerated; history start is provider-reported. Secondary WFS: GetCapabilities
+  Provider Explorer DateUtil.js maps reference dates ending 01 to days 1–10, 11 to days 11–20, and 21 to days
+  21–month end. A reference date is the dekad start, not publication date. Full archive row counts are unknown.
+  Full CSV date range was not enumerated; history start is provider-reported. Secondary WFS: GetCapabilities
   lists feature types; GetFeature supports typeNames=public:warning_gaul1_crop, count=1, outputFormat=application/json,
   version=2.0.0. sortBy=date D returned September 2026 in reviewed crop layers, so WFS is not assumed freshest.
   For map joins obtain matching separately licensed ASAP boundary files and use the appropriate ASAP ID, not
   generic FAO codes. Monthly expert hotspots and seasonal forecast warnings are not included in this historical
-  automatic-warning inventory.'
+  automatic-warning inventory. Rechecked 2026-11-23: three sorted public WFS crop layers still returned 2026-09-01.
+  The Explorer-generated root /ows route with reference_date:2026-11-01 also returned 2026-09-01. Explorer
+  advertises reference date 2026-11-01; ZIP prefixes include that date. Under the v9 five-day latency policy,
+  warnings for 1–10 November are expected on 15 November and 11–20 November on 25 November, so the archive
+  sample is consistent with the expected latest period on 23 November. This does not explain stale WFS. Version
+  9 system transition is confirmed for 2026-09-15, but exact file algorithm/boundary lineage is not. Latest-method
+  documentation is planned for Q2 2027. Do not equate mutable file modification time with observation date
+  or assign a dataset version from an HTTP header.'
 data:
 - name: warnings_ts.zip
   media_type: application/zip
-  file_size: 48585446
+  file_size: 48585499
   locations:
   - url: https://agricultural-production-hotspots.ec.europa.eu/files/warnings_ts.zip
 - name: warnings_l2_ts.zip
   media_type: application/zip
-  file_size: 56208780
+  file_size: 56208203
   locations:
   - url: https://agricultural-production-hotspots.ec.europa.eu/files/warnings_l2_ts.zip
 additional_links:
@@ -95,6 +103,12 @@ additional_links:
 - rel: describedby
   title: Warning classification manual v8.0; current archive lineage unresolved
   url: https://agricultural-production-hotspots.ec.europa.eu/files/asap_warning_classification_v_8_0.pdf
+- rel: describedby
+  title: ASAP v9 latency and consolidation policy
+  url: https://agricultural-production-hotspots.ec.europa.eu/notification_v9.php
+- rel: describedby
+  title: Explorer reference date and dekad labels
+  url: https://agricultural-production-hotspots.ec.europa.eu/wexplorer/js/DateUtil.js
 contact:
 - organization: European Commission, Joint Research Centre
   email: jrc-asap@ec.europa.eu
