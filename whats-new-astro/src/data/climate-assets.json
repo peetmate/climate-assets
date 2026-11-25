@@ -2001,20 +2001,20 @@
       "id": "harveststat-africa",
       "title": "HarvestStat Africa – Harmonized Subnational Crop Statistics for Sub-Saharan Africa",
       "type": "dataset",
-      "url": "https://www.nature.com/articles/s41597-025-05001-z",
+      "url": "https://doi.org/10.5061/dryad.vq83bk42w",
       "themes": [
         "Production & yields"
       ],
-      "source": "Scientific Data (Nature Portfolio)",
-      "description": "Harmonized subnational crop statistics for Sub-Saharan Africa with ~574,204 records covering quantity produced, harvested area and yield. Provides a consistent long-term baseline for agricultural production and yield analysis.",
+      "source": "HarvestStat",
+      "description": "Harmonized subnational crop statistics for 33 Sub-Saharan African countries. Release v1.2 contains 217,487 rows of crop production, area and yield, with matching administrative boundaries. Coverage varies by crop and place; some seasons after 2024 may be incomplete.",
       "region": "Sub-Saharan Africa",
       "spatial_resolution": "Subnational (administrative units)",
-      "temporal_coverage": "1980–2022 (33 countries, 94 crop types)",
+      "temporal_coverage": "1960–2026 observed harvest years (v1.2; coverage varies)",
       "access": "open",
       "collection": "assets",
       "section": "Production",
       "shared_by": "",
-      "notes": "",
+      "notes": "V1.2 statistics and boundaries are available together in the complete GitHub release ZIP, byte-identical to the six-file CC0 Dryad deposit. Join using fnid; Ethiopia keys changed from v1.0. Earlier paper’s 574,204 figure counts measurements, not rows.",
       "date_added": "TBC",
       "tags": [
         "africa",
@@ -2024,7 +2024,16 @@
       ],
       "image": "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41597-025-05001-z/MediaObjects/41597_2025_5001_Fig1_HTML.png",
       "date": "2025-04-24",
-      "links": [],
+      "links": [
+        {
+          "label": "Complete v1.2 data",
+          "url": "https://github.com/HarvestStat/HarvestStat-Africa/releases/download/v1.2/doi_10_5061_dryad_vq83bk42w__v20260717.zip"
+        },
+        {
+          "label": "Data descriptor",
+          "url": "https://www.nature.com/articles/s41597-025-05001-z"
+        }
+      ],
       "organisations": [
         "Martin Luther University Halle-Wittenberg",
         "German Centre for Integrative Biodiversity Research (iDiv)"
@@ -2042,21 +2051,22 @@
         "format": "convert",
         "format_note": "Crop statistics v1.2 are CSV and the corresponding boundaries are GeoPackage or Shapefile. Convert them to Parquet or GeoParquet for selective reads.",
         "format_source": "https://github.com/HarvestStat/HarvestStat-Africa/releases/tag/v1.2",
-        "rights": "varies",
-        "rights_note": "Dryad v1.2 is CC0. The anonymous v1.2 GitHub statistics CSV exactly matches Dryad’s SHA-256 and can be attributed to the CC0 deposit. The GitHub README calls repository data MIT. Check other mirror components individually.",
-        "rights_source": "https://github.com/HarvestStat/HarvestStat-Africa/blob/v1.2/README.md#license",
-        "data_access": "varies",
-        "access_note": "The v1.2 statistics CSV on GitHub is anonymously readable and checksum-matches Dryad. The Dryad API archive requires a bearer token; six linked Dryad website downloads returned HTTP 403 to this reader.",
-        "access_source": "https://github.com/HarvestStat/HarvestStat-Africa/releases/tag/v1.2"
+        "rights": "allowed",
+        "rights_note": "CC0 applies to all six exact Dryad files in the verified GitHub release ZIP; each SHA-256 matches. GitHub-only repository files are outside this assessment.",
+        "rights_source": "https://api.datacite.org/dois/10.5061/dryad.vq83bk42w",
+        "data_access": "anonymous",
+        "access_note": "Complete v1.2 release ZIP downloaded without credentials on 2026-11-25; all six members match Dryad. Statistics CSV and GeoPackage also have direct anonymous routes.",
+        "access_source": "https://github.com/HarvestStat/HarvestStat-Africa/releases/download/v1.2/doi_10_5061_dryad_vq83bk42w__v20260717.zip"
       },
       "footprint": {
         "scope": "release",
         "source": "https://datadryad.org/api/v2/versions/452999/files",
-        "checked": "2026-11-17",
+        "checked": "2026-11-25",
         "bytes": 94023588,
         "count": 6,
         "unit": "files",
-        "note": "Published deposit, including any documentation and archives. Archive members are not counted separately."
+        "note": "Six Dryad release-12 files, including two nested ZIPs and two Markdown documents. Anonymous GitHub wrapper ZIP is 94,024,434 bytes. Fully expanded inventory inferred from ZIP directory sizes: 41 files, 1,538,099,934 bytes; nested payloads not all expanded or CRC-tested. Mirrors are alternatives, not additive. Converted size unknown.",
+        "secondary_source": "https://github.com/HarvestStat/HarvestStat-Africa/releases/download/v1.2/doi_10_5061_dryad_vq83bk42w__v20260717.zip"
       }
     },
     {
@@ -3009,12 +3019,12 @@
       "id": "cra5-dataset-github",
       "title": "CRA5 Compressed ERA5 Dataset and Compression Models",
       "type": "dataset",
-      "url": "https://github.com/taohan10200/CRA5",
+      "url": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/tree/0e83ac8c9973815078136dd54b1b59a80f0cdde1",
       "themes": [
         "Climate projections & reanalysis"
       ],
-      "source": "Tao Han et al. (CRA5, GitHub)",
-      "description": "Repository distributing the CRA5 dataset, an extreme (>300x) compression of the ERA5 reanalysis from 400+ TB to under 1 TB using a VAEformer variational transformer, together with pre-trained auto-encoder and forecasting models. Weather models trained on CRA5 match those trained on full ERA5.",
+      "source": "Tao Han et al.",
+      "description": "Lossy, neural-network-compressed ERA5 atmospheric fields, hourly for 1979–2023 on a 0.25-degree grid. Complete hourly bitstreams require the matching decoder and checkpoint to reconstruct 268 physical-variable channels. Stored dataset is about 951 GB; conversion is needed for selective cloud access.",
       "region": "Global",
       "spatial_resolution": "ERA5-derived (~0.25 degree)",
       "temporal_coverage": "1979-2023, hourly",
@@ -3022,7 +3032,7 @@
       "collection": "assets",
       "section": "Climate",
       "shared_by": "",
-      "notes": "CRA5 reanalysis; dataset also mirrored on Hugging Face (taohan10200/CRA5-Dataset). Companion to Scientific Data paper s41597-026-07381-2.",
+      "notes": "Selected revision 0e83ac8 (17 April 2026) declares CC BY 4.0 and changes only the README from DOI snapshot ff67f4d. All data subtrees are identical. Historical CDLA-Sharing declaration remains documented; software and article licences are separate.",
       "date_added": "TBC",
       "tags": [
         "ai",
@@ -3034,7 +3044,16 @@
       ],
       "image": "https://opengraph.githubassets.com/bd2a3d71bb93c1c29d1122e45b4fc6776d57cbf1cfa28ad2f53b3a04eb2ee520/taohan10200/CRA5",
       "date": "2024",
-      "links": [],
+      "links": [
+        {
+          "label": "Data descriptor",
+          "url": "https://www.nature.com/articles/s41597-026-07381-2"
+        },
+        {
+          "label": "Decoder code",
+          "url": "https://github.com/taohan10200/CRA5"
+        }
+      ],
       "organisations": [
         "Shanghai AI Laboratory",
         "Hong Kong University of Science and Technology"
@@ -3045,29 +3064,29 @@
         "email": ""
       },
       "data_availability": "Open (with code)",
-      "licence": "",
-      "reusable": false,
+      "licence": "CC-BY-4.0",
+      "reusable": true,
       "ongoing": false,
       "hosting": {
         "format": "convert",
-        "format_note": "The DOI snapshot stores compressed model codes by hour. Decode with the matching checkpoint before publishing physical variables in a chunked store.",
+        "format_note": "Selected revision stores complete-hour compressed bitstreams. Decode using the matching checkpoint, then convert physical variables to a chunked cloud store.",
         "format_source": "https://doi.org/10.57967/hf/8429",
-        "rights": "unknown",
-        "rights_note": "The pinned snapshot declares CDLA-Sharing-1.0. A later card declares CC BY 4.0. Confirm the applicable terms before rehosting.",
-        "rights_source": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/raw/ff67f4d97e36bc6f54fc245abf81133e8900bee1/README.md",
+        "rights": "allowed",
+        "rights_note": "Selected revision 0e83ac8 explicitly declares CC BY 4.0; all data subtrees match the earlier DOI snapshot. Credit creators, link the licence and identify changes. Software terms are separate.",
+        "rights_source": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/raw/0e83ac8c9973815078136dd54b1b59a80f0cdde1/README.md",
         "data_access": "anonymous",
         "access_note": "A reader retrieved data from the reviewed distribution without credentials, a form or paid access.",
-        "access_source": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/ff67f4d97e36bc6f54fc245abf81133e8900bee1/1979/1979-01-01T00%3A00%3A00.bin"
+        "access_source": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/0e83ac8c9973815078136dd54b1b59a80f0cdde1/1979/1979-01-01T00%3A00%3A00.bin"
       },
       "footprint": {
         "scope": "release",
-        "source": "https://huggingface.co/api/datasets/taohan10200/CRA5-Dataset/treesize/ff67f4d97e36bc6f54fc245abf81133e8900bee1",
-        "checked": "2026-11-17",
-        "bytes": 951184000424,
+        "source": "https://huggingface.co/api/datasets/taohan10200/CRA5-Dataset/treesize/0e83ac8c9973815078136dd54b1b59a80f0cdde1",
+        "checked": "2026-11-25",
+        "bytes": 951184000259,
         "count": 403257,
         "unit": "files",
-        "note": "Complete Git tree at DOI snapshot ff67f4d97e36bc6f54fc245abf81133e8900bee1: 403,248 compressed .bin files in 45 annual directories plus nine ancillary files. Stored repository bytes from the pinned tree-size endpoint. File count is not a count of unique observation times.",
-        "secondary_source": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/tree/ff67f4d97e36bc6f54fc245abf81133e8900bee1"
+        "note": "Selected revision 0e83ac8: 403,248 compressed bitstreams plus nine ancillary files. Count carried forward from the complete predecessor tree inventory; all data subtrees are unchanged and only README.md changed (165 bytes smaller). Current provider tree-size endpoint supplies stored bytes. File count is not unique observation times; converted size unknown.",
+        "secondary_source": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/tree/0e83ac8c9973815078136dd54b1b59a80f0cdde1"
       }
     },
     {
@@ -7052,7 +7071,7 @@
       "id": "global-1km-gridded-household-consumption-ppp",
       "title": "A global 1 km gridded dataset of household consumption expenditure in purchasing power parity 2013-2024",
       "type": "dataset",
-      "url": "https://www.nature.com/articles/s41597-026-07919-4",
+      "url": "https://doi.org/10.5281/zenodo.21122277",
       "themes": [
         "Socio-economic & gender",
         "Population & exposure"
@@ -7070,7 +7089,7 @@
         "high-resolution",
         "global"
       ],
-      "source": "Scientific Data (Nature)",
+      "source": "Run Shi et al.",
       "description": "A global 1 km gridded dataset of household and NPISH final consumption expenditure in purchasing-power-parity (constant 2021 international dollars), 2013-2024. Disaggregates World Bank economy-level totals using nighttime lights, population, built-up surface, roads and POIs in a stacked Super Learner framework; released as observed-only and regionally completed variants with per-capita, cell-total and QA rasters. Aimed at welfare geography, market access and SDG analyses (poverty, equity).",
       "region": "Global",
       "spatial_resolution": "1 km",
@@ -7079,7 +7098,7 @@
       "collection": "assets",
       "section": "Socio-economic & Gender",
       "shared_by": "Pete Steward",
-      "notes": "Nature Scientific Data data descriptor (early-access), DOI 10.1038/s41597-026-07919-4. First author Run Shi (Guangdong Academy of Sciences); corresponding author Yuanzheng Cui. The Zenodo data release is CC BY 4.0.",
+      "notes": "Zenodo v2.0 data use CC BY 4.0. Separate QA legends apply to observed-only and regionally completed rasters: code 2 means a missing economy total in the former and a regional residual fill in the latter; completed code 6 uses an interpolated regional aggregate. Values are model-based allocations, not surveyed local consumption.",
       "date": "2026-07-20",
       "image": "",
       "links": [
@@ -7090,6 +7109,14 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.1038/s41597-026-07919-4"
+        },
+        {
+          "label": "QA code dictionary",
+          "url": "https://www.nature.com/articles/s41597-026-07919-4/tables/3"
+        },
+        {
+          "label": "Data descriptor",
+          "url": "https://www.nature.com/articles/s41597-026-07919-4"
         }
       ],
       "organisations": [
@@ -7120,11 +7147,11 @@
       "footprint": {
         "scope": "release",
         "source": "https://zenodo.org/api/records/21122277",
-        "checked": "2026-11-17",
+        "checked": "2026-11-25",
         "bytes": 4208993451,
         "count": 73,
         "unit": "files",
-        "note": "Published deposit, including any documentation and archives. Archive members are not counted separately."
+        "note": "Complete v2.0 deposit: 72 annual GeoTIFFs (36 per variant) and one economy-year metadata CSV. Converted size unknown."
       }
     },
     {

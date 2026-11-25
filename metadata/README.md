@@ -63,6 +63,10 @@ Seven prior questions were resolved and 16 additional unknowns logged, leaving 5
 
 [ASAP gap reconciliation and pastoral-population addition](usability/2026-11-23-provider-follow-up.md) closed two of eleven original ASAP questions and narrowed five. A new broken rainfall-file route leaves ten open ASAP fields; a working statistics fallback is now documented. Added the African pastoral-population dataset with its separate CC BY-NC licence, full 36-file manifest and federated metadata. Three fresh readers interpreted actual observations; indicator raster failure is recorded separately. Catalogue now has 35 dataset cards. All validation stayed local.
 
+## Provider follow-up, 25 November 2026
+
+[Targeted follow-up](usability/2026-11-25-provider-follow-up.md) refreshed HarvestStat Africa, CRA5 and household consumption. Three gaps were resolved and one question about out-of-scope GitHub files was retired. A fresh CRA5 file-count versus unique-frame question was logged. HarvestStat now has a complete anonymous checksum-matched CC0 mirror; CRA5 selects the later CC BY revision with unchanged data subtrees; household-consumption QA legends distinguish observed-only and completed variants. Three fresh entry-only readers tested these candidates; detailed outcomes and final hashes are recorded in the report and companion JSON. All three still require cloud preparation and retain an explicit licensing-party contact gap. Validation stayed local. Optional owner questions remain private drafts, not sent.
+
 ## Methods and tools
 
 The profile supports datasets, software, services and documents. ChooseGCM provides a worked software example with its package licence and the citation requested by its authors. WFP HumanitarianDataCube describes a STAC service with independently licensed collections. A methods paper can use document. Record which implementation, publication or endpoint was selected whenever a card describes several.

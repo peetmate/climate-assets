@@ -1,0 +1,9 @@
+card_id,field,status,decision
+harveststat-africa,license.mirror,retired_out_of_scope,Complete selected release mirror now fully matches CC0 Dryad. Question about additional GitHub-only components retired because those are outside the selected distribution; their licence scope was not established.
+harveststat-africa,data.complete_release,closed,All six anonymous release-ZIP members checksum-match Dryad.
+cra5-dataset-github,license,closed,Selected current revision 0e83ac8 has explicit CC BY 4.0; README-only diff and identical data subtree IDs establish unchanged data. Historical declaration retained.
+global-1km-gridded-household-consumption-ppp,variables.qa,closed,Provider Table 3 and v2 production code establish separate QA legends.
+harveststat-africa,contact.licensor,open,No explicit data licensing party identified; creator/contact roles do not establish this role.
+cra5-dataset-github,contact.licensor,open,No explicit data licensing party identified; creator/contact roles do not establish this role.
+global-1km-gridded-household-consumption-ppp,contact.licensor,open,No explicit data licensing party identified; creator/contact roles do not establish this role.
+cra5-dataset-github,inventory.unique_times,new_open,"Fresh reader flagged 403,248 stored bitstreams versus 394,464 paper frames; unique-time reconciliation unknown, no extended temporal coverage inferred."

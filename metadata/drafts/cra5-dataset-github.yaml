@@ -7,8 +7,8 @@ id: cra5-dataset-github
 title: CRA5 Compressed ERA5 Dataset and Compression Models
 description: CRA5 stores a lossy reconstruction of hourly global ERA5 fields on a 0.25-degree grid. Each binary
   bitstream encodes a complete 268-channel atmospheric state with 721 latitudes and 1,440 longitudes. It includes
-  nine surface fields and seven variables on 37 pressure levels. The recorded Hugging Face revision is the
-  snapshot identified by the dataset DOI.
+  nine surface fields and seven variables on 37 pressure levels. The selected Hugging Face revision is 0e83ac8
+  (2026-04-17), a README/licence update to the DOI snapshot ff67f4d; all data directory object IDs are unchanged.
 resource_type: dataset
 keywords:
 - ai
@@ -20,9 +20,9 @@ cdh:
   domain:
   - climate
 created: '2026-11-13'
-updated: '2026-11-17'
+updated: '2026-11-25'
 doi: 10.57967/hf/8429
-version: ff67f4d
+version: 0e83ac8
 access: public
 spatial:
   bbox:
@@ -34,58 +34,51 @@ temporal:
   start_date: '1979-01-01'
   end_date: '2023-12-31'
 citation:
-  title: CRA5-Dataset (Revision ff67f4d)
+  title: CRA5-Dataset (Revision 0e83ac8; data unchanged from DOI snapshot ff67f4d)
   authors:
   - given: Tao
     family: Han
   date: '2026'
   publisher: Hugging Face
   url: https://doi.org/10.57967/hf/8429
-note: 'The DOI snapshot declares CDLA-Sharing-1.0. The data paper and the subsequent repository card declare
-  CC BY 4.0. The applicable reuse terms for the DOI snapshot require clarification. Decode an entire hour to
-  obtain physical measurements. Compressed bytes, quantized latent values and normalized reconstructions have
-  different meanings. The 268-channel checkpoint is 1,619,702,223 bytes and the reconstructed float32 field
-  alone requires about 1.1 GB, in addition to model and working memory. Inventory audit checked 2026-11-17.
-  The DOI snapshot stores compressed model codes by hour. Decode with the matching checkpoint before publishing
-  physical variables in a chunked store. The pinned snapshot declares CDLA-Sharing-1.0. A later card declares
-  CC BY 4.0. Confirm the applicable terms before rehosting. The assessed release contains 403,257 files. Stored
-  download size is 951,184,000,424 bytes. Complete Git tree at DOI snapshot ff67f4d97e36bc6f54fc245abf81133e8900bee1:
-  403,248 compressed .bin files in 45 annual directories plus nine ancillary files. Stored repository bytes
-  from the pinned tree-size endpoint. File count is not a count of unique observation times. These are provider
-  download volumes; converted storage requirements remain unknown. Licensing rights-holder identity is unknown.
-  Anonymous access to compressed bitstreams was verified. Full decoding requires the linked matching model
-  checkpoint and the stated memory allowance. Re-hosting permission for the pinned snapshot remains unknown
-  because its licence declarations conflict.'
+note: 'Reviewed 2026-11-25. Selected revision 0e83ac8c9973815078136dd54b1b59a80f0cdde1 declares CC BY 4.0.
+  Provider commit diff changes only README.md; the 45 annual directories and assets directory retain identical
+  Git object IDs relative to DOI snapshot ff67f4d. The January DOI snapshot’s CDLA-Sharing declaration is historical;
+  this entry selects the later CC BY distribution, without claiming a retroactive licence correction. The data
+  paper separately confirms CC BY 4.0 for CRA5; its article licence and decoder software terms are distinct.
+  Credit creators, link CC BY 4.0 and identify changes. Licensing-party identity remains unknown. Decode a
+  complete hour using the matching checkpoint to obtain physical values: compressed bytes, latent values and
+  normalized reconstructions are not physical measurements. The 268-channel checkpoint is 1,619,702,223 bytes;
+  the float32 reconstruction alone needs about 1.1 GB plus model and working memory. Current revision contains
+  403,257 files: 403,248 bitstreams in 45 annual directories plus nine ancillary files. File count is carried
+  forward from the prior full tree inventory because all subtrees are unchanged; it is not a count of unique
+  observation times. Current tree-size API reports 951,184,000,259 bytes, 165 bytes less than the predecessor
+  owing to README.md alone. Decode and convert before selective cloud access; converted storage requirement
+  unknown. The descriptor reports 394,464 hourly frames, whereas the stored inventory counts 403,248 bitstreams.
+  Their relationship and unique-time completeness remain unreconciled; do not infer additional temporal coverage
+  from the file count.'
 data:
 - name: first-hour
-  description: |
-    Complete global state for 1979-01-01 00:00 UTC. Save the linked file as frame.bin.
-    Install the pinned source in its Python 3.10 environment and run from the checkout
-    or put the checkout on PYTHONPATH. The constructor loads the 268-channel checkpoint.
-    For decode-only use, skip its unused Climate Data Store downloader:
-
-        from importlib import import_module
-        from unittest.mock import patch
-        from cra5.api import cra5_api
-
-        with patch.object(import_module("cra5.api.cra5_api"), "era5_downloader"):
-            api = cra5_api()
-        x = api.decode_from_bin(custom_path="frame.bin", return_format="de_normalized")["x_hat"]
-        print(x[api.vname_to_channels["t2m"], 360, 0].item())
-
-    This returns reconstructed 2 m air temperature in kelvin at 0° latitude, 0° longitude.
-    Row i is 90 − 0.25i degrees north. Column j is 0.25j degrees east.
+  description: "Complete global state for 1979-01-01 00:00 UTC. Save the linked file as frame.bin.\nInstall\
+    \ the pinned source in its Python 3.10 environment and run from the checkout\nor put the checkout on PYTHONPATH.\
+    \ The constructor loads the 268-channel checkpoint.\nFor decode-only use, skip its unused Climate Data\
+    \ Store downloader:\n\n    from importlib import import_module\n    from unittest.mock import patch\n \
+    \   from cra5.api import cra5_api\n\n    with patch.object(import_module(\"cra5.api.cra5_api\"), \"era5_downloader\"\
+    ):\n        api = cra5_api()\n    x = api.decode_from_bin(custom_path=\"frame.bin\", return_format=\"de_normalized\"\
+    )[\"x_hat\"]\n    print(x[api.vname_to_channels[\"t2m\"], 360, 0].item())\n\nThis returns reconstructed\
+    \ 2 m air temperature in kelvin at 0° latitude, 0° longitude.\nRow i is 90 − 0.25i degrees north. Column\
+    \ j is 0.25j degrees east.\n"
   media_type: application/octet-stream
   file_size: 2386828
   locations:
-  - url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/ff67f4d97e36bc6f54fc245abf81133e8900bee1/1979/1979-01-01T00%3A00%3A00.bin
+  - url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/0e83ac8c9973815078136dd54b1b59a80f0cdde1/1979/1979-01-01T00%3A00%3A00.bin
   checksum: sha256:cf6a9a4f44790d414a791ea7cb2bb50fa037cf1527ef35d4ed187073a29155e9
 additional_links:
 - rel: collection
-  title: Versioned Hugging Face data tree
-  url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/tree/ff67f4d97e36bc6f54fc245abf81133e8900bee1
+  title: Selected CC BY data revision 0e83ac8
+  url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/tree/0e83ac8c9973815078136dd54b1b59a80f0cdde1
 - rel: describedby
-  title: Version DOI and repository citation
+  title: DOI identifying predecessor snapshot ff67f4d
   url: https://api.datacite.org/dois/10.57967/hf/8429
 - rel: describedby
   title: Source, installation and examples for the pinned CRA5 decoder
@@ -115,14 +108,20 @@ additional_links:
   title: Licence declaration in the later repository snapshot
   url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/raw/0e83ac8c9973815078136dd54b1b59a80f0cdde1/README.md
 - rel: describedby
-  title: Provider inventory supporting size and element count, checked 2026-11-17
-  url: https://huggingface.co/api/datasets/taohan10200/CRA5-Dataset/treesize/ff67f4d97e36bc6f54fc245abf81133e8900bee1
+  title: Selected revision stored bytes, checked 2026-11-25
+  url: https://huggingface.co/api/datasets/taohan10200/CRA5-Dataset/treesize/0e83ac8c9973815078136dd54b1b59a80f0cdde1
 - rel: describedby
   title: Delivered format and release documentation
   url: https://doi.org/10.57967/hf/8429
 - rel: via
   title: Reviewed data access route
-  url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/ff67f4d97e36bc6f54fc245abf81133e8900bee1/1979/1979-01-01T00%3A00%3A00.bin
+  url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/0e83ac8c9973815078136dd54b1b59a80f0cdde1/1979/1979-01-01T00%3A00%3A00.bin
+- rel: describedby
+  title: 'Provider commit diff: README-only licence update'
+  url: https://huggingface.co/datasets/taohan10200/CRA5-Dataset/commit/0e83ac8c9973815078136dd54b1b59a80f0cdde1.diff
+- rel: describedby
+  title: Current dataset data-licence statement (Methods and Data availability)
+  url: https://www.nature.com/articles/s41597-026-07381-2
 contact:
 - organization: The Hong Kong University of Science and Technology
   name: Tao Han
@@ -134,3 +133,4 @@ contact:
   roles:
   - maintainer
   url: https://github.com/peetmate/climate-assets
+license: CC-BY-4.0

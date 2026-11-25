@@ -1,0 +1,952 @@
+{
+  "checked_on": "2026-11-25",
+  "validation_scope": "Local only; no CDH submission",
+  "catalogue_schema": "168 entries; zero schema errors, duplicate IDs, duplicate URLs or licence contradictions",
+  "site_build": "Astro build passed",
+  "local_profile_diagnostics": "FAIL /Users/pstewarda/Documents/rprojects/climate-assets/metadata/drafts/harveststat-africa.yaml\n  /contact/0/roles/0: must be equal to constant\n  /contact/0/roles: must contain at least 1 valid item(s)\n  /contact/1/roles/0: must be equal to constant\n  /contact/1/roles: must contain at least 1 valid item(s)\n  /contact: must contain at least 1 valid item(s)\nFAIL /Users/pstewarda/Documents/rprojects/climate-assets/metadata/drafts/cra5-dataset-github.yaml\n  /contact/0/roles/0: must be equal to constant\n  /contact/0/roles/1: must be equal to constant\n  /contact/0/roles: must contain at least 1 valid item(s)\n  /contact/1/roles/0: must be equal to constant\n  /contact/1/roles: must contain at least 1 valid item(s)\n  /contact: must contain at least 1 valid item(s)\nFAIL /Users/pstewarda/Documents/rprojects/climate-assets/metadata/drafts/global-1km-gridded-household-consumption-ppp.yaml\n  /contact/0/roles/0: must be equal to constant\n  /contact/0/roles: must contain at least 1 valid item(s)\n  /contact: must contain at least 1 valid item(s)\n",
+  "profile_interpretation": "All three records retain only missing licensor-role diagnostics; draft_with_gaps status unchanged.",
+  "tests": [
+    {
+      "card_id": "harveststat-africa",
+      "record": "metadata/drafts/harveststat-africa.yaml",
+      "final_entry_sha256": "afb53a3959b531847d6611702e6f8ef88d9242a576d629b3eaf0a0761be1d877",
+      "reader_result": {
+        "dataset_id": "harveststat-africa",
+        "reader_mode": "fresh independent entry-only",
+        "observed_at_utc": "2026-11-25T11:16:53.820538+00:00",
+        "entry_path": "/tmp/catalogue-2026-11-25/readers/harveststat-africa/entry.yaml",
+        "entry_sha256": "afb53a3959b531847d6611702e6f8ef88d9242a576d629b3eaf0a0761be1d877",
+        "outcome": "pass: complete anonymous release acquired, decoded observation and same-release boundary join succeeded; cloud federation preparation remains necessary",
+        "question": "What maize production, area and yield does v1.2 report for Mombasa, Kenya, in the 2010 annual season?",
+        "observation": {
+          "source_member": "hvstat_africa_data_v1.2.csv",
+          "raw_row": {
+            "fnid": "KE2013A101",
+            "country": "Kenya",
+            "country_code": "KE",
+            "admin_1": "Mombasa",
+            "admin_2": "none",
+            "product": "Maize",
+            "season_name": "Annual",
+            "planting_year": "2010",
+            "planting_month": "1",
+            "harvest_year": "2010",
+            "harvest_month": "12",
+            "crop_production_system": "All (PS)",
+            "qc_flag": "0",
+            "area": "1203.3",
+            "production": "1063.314",
+            "yield": "0.8836649214659686"
+          },
+          "production": {
+            "value": 1063.314,
+            "unit": "metric tonnes"
+          },
+          "area": {
+            "value": 1203.3,
+            "unit": "hectares"
+          },
+          "yield": {
+            "value": 0.8836649214659686,
+            "unit": "metric tonnes per hectare"
+          },
+          "qc_flag": {
+            "value": 0,
+            "category": "No flag"
+          },
+          "place": "Mombasa, Kenya",
+          "fnid": "KE2013A101",
+          "planting": "2010-01",
+          "harvest": "2010-12",
+          "season": "Annual",
+          "production_system": "All (PS)",
+          "interpretation": "Harmonized crop-statistics row, not a point observation. README defines planting start, harvest end, units and QC. Yield equals production divided by area within floating-point precision. All (PS) is retained verbatim; more detailed semantics were not inferred.",
+          "boundary_join": {
+            "member": "hvstat_africa_boundary_v1.2.gpkg",
+            "table": "hvstat_africa_boundary_v1.2",
+            "key": "fnid",
+            "matched": true,
+            "country": "Kenya",
+            "admin_1": "Mombasa",
+            "admin_2": null,
+            "srs_id": 4326
+          }
+        },
+        "release_verification": {
+          "github_version": "v1.2",
+          "dryad_version_number": 12,
+          "dryad_internal_version": 452999,
+          "dryad_publication_date": "2026-07-17",
+          "outer_zip_bytes": 94024434,
+          "outer_zip_sha256": "2ff71261f39b207c0b9d5becaa9efce891cba035d80e0df0acadc7b9b190218f",
+          "outer_members": [
+            {
+              "name": "hvstat_africa_boundary_v1.2.gpkg",
+              "bytes": 8486912,
+              "sha256": "259e152dcae5b8629b2b76f789abb114219e07347a1dc1efaf8185281f7d028e",
+              "dryad_file_url": "https://datadryad.org/api/v2/files/4864222",
+              "matches_dryad_name_size_sha256": true
+            },
+            {
+              "name": "hvstat_africa_data_v1.2.csv",
+              "bytes": 25312039,
+              "sha256": "f659e121e315b9d8656699e4b16421ed3b313e4c8d09d15199452000836dbef9",
+              "dryad_file_url": "https://datadryad.org/api/v2/files/4864223",
+              "matches_dryad_name_size_sha256": true
+            },
+            {
+              "name": "CHANGELOG.md",
+              "bytes": 13128,
+              "sha256": "ad21f228188aff94306e9f9c9bff53fac5562acc9d87b2be495083fe6eafad74",
+              "dryad_file_url": "https://datadryad.org/api/v2/files/4864224",
+              "matches_dryad_name_size_sha256": true
+            },
+            {
+              "name": "hvstat_africa_boundary_v1.2_shp.zip",
+              "bytes": 5505950,
+              "sha256": "fbbb8b6cdb306bb91f004b58e3ea74e781650a4ab9ada881ac80205b59e86f43",
+              "dryad_file_url": "https://datadryad.org/api/v2/files/4864225",
+              "matches_dryad_name_size_sha256": true
+            },
+            {
+              "name": "fdw_raw_data_v1.2.zip",
+              "bytes": 54698516,
+              "sha256": "6e8128f8854f38172aea24583e537395242abafab4382441b3d53805c44b452b",
+              "dryad_file_url": "https://datadryad.org/api/v2/files/4864377",
+              "matches_dryad_name_size_sha256": true
+            },
+            {
+              "name": "README.md",
+              "bytes": 7043,
+              "sha256": "d6dc9a64cd0f20c955f7f4f8e0305a27661fa98870fa4010700f58a543fe2d20",
+              "dryad_file_url": "https://datadryad.org/api/v2/files/4864379",
+              "matches_dryad_name_size_sha256": true
+            }
+          ],
+          "all_six_exactly_match": true,
+          "outer_member_bytes_sum": 94023588,
+          "nested_archives": [
+            {
+              "name": "fdw_raw_data_v1.2.zip",
+              "member_count": 32,
+              "declared_uncompressed_bytes": 1496327408,
+              "membership": [
+                "adm_crop_data_raw_AO.csv",
+                "adm_crop_data_raw_BF.csv",
+                "adm_crop_data_raw_BI.csv",
+                "adm_crop_data_raw_BJ.csv",
+                "adm_crop_data_raw_CD.csv",
+                "adm_crop_data_raw_CF.csv",
+                "adm_crop_data_raw_CM.csv",
+                "adm_crop_data_raw_ET.csv",
+                "adm_crop_data_raw_GH.csv",
+                "adm_crop_data_raw_GN.csv",
+                "adm_crop_data_raw_KE.csv",
+                "adm_crop_data_raw_LR.csv",
+                "adm_crop_data_raw_LS.csv",
+                "adm_crop_data_raw_MG.csv",
+                "adm_crop_data_raw_ML.csv",
+                "adm_crop_data_raw_MR.csv",
+                "adm_crop_data_raw_MW.csv",
+                "adm_crop_data_raw_MZ.csv",
+                "adm_crop_data_raw_NE.csv",
+                "adm_crop_data_raw_NG.csv",
+                "adm_crop_data_raw_RW.csv",
+                "adm_crop_data_raw_SDSS.csv",
+                "adm_crop_data_raw_SL.csv",
+                "adm_crop_data_raw_SN.csv",
+                "adm_crop_data_raw_SO.csv",
+                "adm_crop_data_raw_TD.csv",
+                "adm_crop_data_raw_TG.csv",
+                "adm_crop_data_raw_TZ.csv",
+                "adm_crop_data_raw_UG.csv",
+                "adm_crop_data_raw_ZA.csv",
+                "adm_crop_data_raw_ZM.csv",
+                "adm_crop_data_raw_ZW.csv"
+              ],
+              "validation": "central directory read; nested payloads not fully decompressed or CRC-tested"
+            },
+            {
+              "name": "hvstat_africa_boundary_v1.2_shp.zip",
+              "member_count": 5,
+              "declared_uncompressed_bytes": 7953404,
+              "membership": [
+                "hvstat_africa_boundary_v1.2.shp",
+                "hvstat_africa_boundary_v1.2.shx",
+                "hvstat_africa_boundary_v1.2.dbf",
+                "hvstat_africa_boundary_v1.2.prj",
+                "hvstat_africa_boundary_v1.2.cpg"
+              ],
+              "validation": "central directory read; nested payloads not fully decompressed or CRC-tested"
+            }
+          ],
+          "provider_assertion": "GitHub v1.2 release page says attached assets are byte-identical to Dryad v1.2 deposit; independently checked against Dryad inventory."
+        },
+        "counts": {
+          "csv_rows": 217487,
+          "countries": 33,
+          "crop_labels": 92,
+          "statistics_fnids": 1041,
+          "boundary_features": 1128,
+          "nonmissing_values": {
+            "area": 204972,
+            "production": 213884,
+            "yield": 201259
+          },
+          "harvest_first": "1960-11",
+          "harvest_last": "2026-04"
+        },
+        "downloads": [
+          {
+            "file": "release.zip",
+            "url": "https://github.com/HarvestStat/HarvestStat-Africa/releases/download/v1.2/doi_10_5061_dryad_vq83bk42w__v20260717.zip",
+            "status": 200,
+            "bytes": 94024434,
+            "sha256": "2ff71261f39b207c0b9d5becaa9efce891cba035d80e0df0acadc7b9b190218f",
+            "final_host": "release-assets.githubusercontent.com"
+          },
+          {
+            "file": "dryad_files.json",
+            "url": "https://datadryad.org/api/v2/versions/452999/files",
+            "status": 200,
+            "bytes": 4001,
+            "sha256": "c9009154e2368b9c73dfbce61db87afefe886f23e766bd75ebc89beb3ef3a4a8",
+            "final_host": "datadryad.org"
+          },
+          {
+            "file": "datacite.json",
+            "url": "https://api.datacite.org/dois/10.5061/dryad.vq83bk42w",
+            "status": 200,
+            "bytes": 36995,
+            "sha256": "d39efd18152db31400bc661f031cf3ae0f0966e0e195ebb5e0db82d39cabef0c",
+            "final_host": "api.datacite.org"
+          },
+          {
+            "file": "dryad_version.json",
+            "url": "https://datadryad.org/api/v2/versions/452999",
+            "status": 200,
+            "bytes": 8697,
+            "sha256": "7de5fb25ae617927419ba12186d8da6b6d6fc5a9a8f24e23b4e0ebe356686f12"
+          },
+          {
+            "file": "release_page.html",
+            "url": "https://github.com/HarvestStat/HarvestStat-Africa/releases/tag/v1.2",
+            "status": 200,
+            "bytes": 160550,
+            "sha256": "ee30310ca8ac05ae5dbe13ece4538d51f2595dc9b18bae8123bece3fca00cea5"
+          }
+        ],
+        "downloaded_dataset_bytes": 94024434,
+        "downloaded_metadata_bytes": 210243,
+        "mapping_summary": {
+          "dataset_release_route": "HarvestStat Africa v1.2; GitHub complete deposit mirror, verified against Dryad release 12 / version 452999.",
+          "cloud_format_preparation": "No selective cloud format supplied. Convert statistics CSV to partitioned Parquet and boundaries to GeoParquet or equivalent; publish anonymous queryable storage and preserve fnid/version provenance.",
+          "redistribution_conditions": "Registered CC0-1.0 for Dryad DOI; all six release members checksum-match that deposit. Treat permission as deposit-scoped; separate repository MIT statement not used. Exact dedicating party remains unknown.",
+          "access": "Public anonymous HTTP GET succeeded for 94,024,434-byte complete release plus Dryad inventory/version and DataCite metadata.",
+          "can_federate": false,
+          "can_federate_reason": "Anonymous access and deposit-scoped declared CC0 are present, but cloud query preparation is absent.",
+          "download_bytes_scope": {
+            "complete_release_zip": 94024434,
+            "six_contained_files": 94023588,
+            "csv_member": 25312039,
+            "boundary_geopackage_member": 8486912,
+            "nested_raw_csv_uncompressed_declared": 1496327408,
+            "nested_shapefile_uncompressed_declared": 7953404,
+            "note": "Mirror and Dryad are the same contents; do not add them. Nested uncompressed figures come from ZIP central directories, not completed expansion. Converted storage size unknown.",
+            "fully_expanded_declared_bytes": 1538099934,
+            "fully_expanded_declared_files": 41
+          },
+          "element_count_unit": {
+            "csv_rows": 217487,
+            "countries": 33,
+            "crop_labels": 92,
+            "statistics_fnids": 1041,
+            "boundary_features": 1128,
+            "nonmissing_values": {
+              "area": 204972,
+              "production": 213884,
+              "yield": 201259
+            },
+            "harvest_first": "1960-11",
+            "harvest_last": "2026-04"
+          },
+          "provider_evidence_date": "Fresh anonymous retrieval on 2026-11-25: release notes, archive, Dryad files/version and DataCite DOI metadata.",
+          "open_questions": [
+            "Who legally made the CC0 dedication?",
+            "What is the conversion/storage cost and final cloud representation?",
+            "No independent audit of rights held in original sources or detailed provenance of each raw record."
+          ]
+        },
+        "caveats": [
+          "CSV, GeoPackage and zipped Shapefile are not prepared for selective cloud queries; conversion and hosting still required.",
+          "The CC0 declaration is registered for the Dryad DOI; exact-file mirror scope is established by all six member checksums. Identity of the CC0 dedicating party and upstream rights were not independently established. No rights conclusion extends to other GitHub repository files.",
+          "Nested ZIP membership and declared uncompressed sizes were inspected, but nested payloads were not fully decompressed or semantically validated.",
+          "Dryad version 12 metadata abstract repeats older 574,204 records/94 crop types. Fresh v1.2 CSV counts are 217,487 rows/92 labels; measurement counts must not be confused with rows.",
+          "Post-2024 Somalia seasons may be incomplete per release documentation. Ethiopia identifiers require same-release boundaries.",
+          "No direct Dryad data-file download was attempted; fresh success applies to GitHub release asset and anonymous Dryad metadata routes."
+        ],
+        "local_validation": {
+          "entry_only_scope": true,
+          "anonymous_only": true,
+          "repository_edits": false,
+          "external_write_actions": false,
+          "json_roundtrip": true
+        },
+        "final_entry_recheck": {
+          "date_utc": "2026-11-25T11:18:22.853049+00:00",
+          "previous_entry_sha256": "13b5e315b8d4e5fc8e21815641dbad22c7c49d54e6b9595b42d2de4388069f9f",
+          "arithmetic_verified": true,
+          "fully_expanded_file_count_declared": 41,
+          "fully_expanded_bytes_declared": 1538099934,
+          "calculation": "6 - 2 + 32 + 5 = 41 files; 94,023,588 - 54,698,516 - 5,505,950 + 1,496,327,408 + 7,953,404 = 1,538,099,934 bytes",
+          "scope": "Read final isolated entry and rechecked against existing fresh archive evidence. No repeat download. Central-directory declared expansion, not full payload expansion or nested CRC validation."
+        }
+      }
+    },
+    {
+      "card_id": "global-1km-gridded-household-consumption-ppp",
+      "record": "metadata/drafts/global-1km-gridded-household-consumption-ppp.yaml",
+      "final_entry_sha256": "2d13c809657bf4eb31da2461be265b41474ca5f1747fd2f9d3b8f9f08a0cd508",
+      "reader_result": {
+        "dataset_id": "global-1km-gridded-household-consumption-ppp",
+        "entry_path": "/tmp/catalogue-2026-11-25/readers/global-1km-gridded-household-consumption-ppp/entry.yaml",
+        "entry_sha256": "2d13c809657bf4eb31da2461be265b41474ca5f1747fd2f9d3b8f9f08a0cd508",
+        "tested_at_utc": "2026-11-25T11:18:02.033440+00:00",
+        "scope": "Independent entry-only read; used supplied URLs only. Anonymous read-only requests; no repository, research notes, earlier test results or submissions.",
+        "outcome": "PASS: real 2024 QA pixels retrieved and correctly interpreted with variant-specific legends; economy-year corroboration successful.",
+        "observations": [
+          {
+            "place": "Sanaa",
+            "iso3": "YEM",
+            "input_lon_lat": [
+              44.2075,
+              15.3694
+            ],
+            "year": 2024,
+            "variants": {
+              "observed": {
+                "value": 2,
+                "row": 5376,
+                "column": 21632,
+                "pixel_center_xy": [
+                  4264970.0,
+                  1938040.0
+                ],
+                "pixel_center_lon_lat": [
+                  44.2028647897883,
+                  15.370516214664363
+                ],
+                "interpretation": "Missing economy total"
+              },
+              "completed": {
+                "value": 2,
+                "row": 5376,
+                "column": 21632,
+                "pixel_center_xy": [
+                  4264970.0,
+                  1938040.0
+                ],
+                "pixel_center_lon_lat": [
+                  44.2028647897883,
+                  15.370516214664363
+                ],
+                "interpretation": "Population-weighted regional residual fill"
+              }
+            },
+            "economy_year_row": {
+              "cid": "159",
+              "year": "2024",
+              "iso3": "YEM",
+              "economy_name": "Yemen",
+              "consumption_ppp_total": "",
+              "population_total": "39696929.87",
+              "roads_total": "73063371.26",
+              "builtup_total_m2": "269516277.8",
+              "ntl_sum_total": "25424.85522",
+              "poi_total": "430",
+              "consumption_ppp_percap": "",
+              "target_log_percap": "",
+              "annual_growth": "",
+              "out_of_scope_no_wb": "FALSE",
+              "nat_total": "",
+              "nat_total_filled": "3.29162E+11",
+              "fill_flag": "TRUE",
+              "fill_source": "wb_region_residual_pop",
+              "fill_region": "Middle East & North Africa",
+              "fill_agg_code": "MEA",
+              "QA_code": "2",
+              "scale_factor_observed_only": "0",
+              "raw_selected_observed_only": "4.78702E+11",
+              "scale_factor_regionally_completed": "0.687614198",
+              "raw_selected_regionally_completed": "4.78702E+11",
+              "source_reference": "filled_from_region",
+              "mass_conservation_rel_error_observed_only": "",
+              "mass_conservation_rel_error_regionally_completed": "0",
+              "pred_abs_error_log": "",
+              "loco_mae_log": "",
+              "loco_rmse_log": "",
+              "n_year": "",
+              "population_total_raster": "39696929.87",
+              "population_inside_builtup": "35880834.67",
+              "population_outside_builtup": "3816095.199",
+              "population_outside_builtup_share": "0.096130739",
+              "builtup_cell_count": "77030",
+              "populated_cell_count": "71180",
+              "total_economy_cell_count": "452137",
+              "builtup_cell_share": "0.170368716",
+              "populated_cell_share": "0.157430159",
+              "status_label": "filled_regional_residual",
+              "target_indicator_code": "NE.CON.PRVT.PP.KD",
+              "target_unit": "constant 2021 international dollars, PPP"
+            }
+          },
+          {
+            "place": "New York City",
+            "iso3": "USA",
+            "input_lon_lat": [
+              -73.9857,
+              40.7484
+            ],
+            "year": 2024,
+            "variants": {
+              "observed": {
+                "value": 2,
+                "row": 2534,
+                "column": 10228,
+                "pixel_center_xy": [
+                  -7139030.0,
+                  4780040.0
+                ],
+                "pixel_center_lon_lat": [
+                  -73.9901049292826,
+                  40.74644134978471
+                ],
+                "interpretation": "Missing economy total"
+              },
+              "completed": {
+                "value": 6,
+                "row": 2534,
+                "column": 10228,
+                "pixel_center_xy": [
+                  -7139030.0,
+                  4780040.0
+                ],
+                "pixel_center_lon_lat": [
+                  -73.9901049292826,
+                  40.74644134978471
+                ],
+                "interpretation": "Fill using interpolated regional aggregate"
+              }
+            },
+            "economy_year_row": {
+              "cid": "148",
+              "year": "2024",
+              "iso3": "USA",
+              "economy_name": "United States",
+              "consumption_ppp_total": "",
+              "population_total": "343218511.9",
+              "roads_total": "11076852232",
+              "builtup_total_m2": "61441093471",
+              "ntl_sum_total": "7553844.728",
+              "poi_total": "14649638",
+              "consumption_ppp_percap": "",
+              "target_log_percap": "",
+              "annual_growth": "",
+              "out_of_scope_no_wb": "FALSE",
+              "nat_total": "",
+              "nat_total_filled": "1.6454E+13",
+              "fill_flag": "TRUE",
+              "fill_source": "wb_region_residual_pop_agg_nowcast",
+              "fill_region": "North America",
+              "fill_agg_code": "NAC",
+              "QA_code": "6",
+              "scale_factor_observed_only": "0",
+              "raw_selected_observed_only": "4.93045E+12",
+              "scale_factor_regionally_completed": "3.337229303",
+              "raw_selected_regionally_completed": "4.93045E+12",
+              "source_reference": "filled_from_region_with_agg_nowcast",
+              "mass_conservation_rel_error_observed_only": "",
+              "mass_conservation_rel_error_regionally_completed": "0",
+              "pred_abs_error_log": "",
+              "loco_mae_log": "1.686042853",
+              "loco_rmse_log": "1.686264096",
+              "n_year": "10",
+              "population_total_raster": "343218511.9",
+              "population_inside_builtup": "343196354.8",
+              "population_outside_builtup": "22157.10493",
+              "population_outside_builtup_share": "6.45568468963247E-05",
+              "builtup_cell_count": "5339630",
+              "populated_cell_count": "4039992",
+              "total_economy_cell_count": "9472967",
+              "builtup_cell_share": "0.563670284",
+              "populated_cell_share": "0.426475887",
+              "status_label": "filled_interpolated_region_total",
+              "target_indicator_code": "NE.CON.PRVT.PP.KD",
+              "target_unit": "constant 2021 international dollars, PPP"
+            }
+          },
+          {
+            "place": "Bogota",
+            "iso3": "COL",
+            "input_lon_lat": [
+              -74.0721,
+              4.711
+            ],
+            "year": 2024,
+            "variants": {
+              "observed": {
+                "value": 1,
+                "row": 6714,
+                "column": 10220,
+                "pixel_center_xy": [
+                  -7147030.0,
+                  600040.0
+                ],
+                "pixel_center_lon_lat": [
+                  -74.07301827177228,
+                  4.708649411408427
+                ],
+                "interpretation": "Direct World Bank economy total"
+              },
+              "completed": {
+                "value": 1,
+                "row": 6714,
+                "column": 10220,
+                "pixel_center_xy": [
+                  -7147030.0,
+                  600040.0
+                ],
+                "pixel_center_lon_lat": [
+                  -74.07301827177228,
+                  4.708649411408427
+                ],
+                "interpretation": "Direct World Bank economy total"
+              }
+            },
+            "economy_year_row": {
+              "cid": "14",
+              "year": "2024",
+              "iso3": "COL",
+              "economy_name": "Colombia",
+              "consumption_ppp_total": "6.33398E+11",
+              "population_total": "52107783.81",
+              "roads_total": "366449952.8",
+              "builtup_total_m2": "1563346056",
+              "ntl_sum_total": "209666.9413",
+              "poi_total": "244817",
+              "consumption_ppp_percap": "12155.53146",
+              "target_log_percap": "9.405539609",
+              "annual_growth": "",
+              "out_of_scope_no_wb": "FALSE",
+              "nat_total": "6.33398E+11",
+              "nat_total_filled": "6.33398E+11",
+              "fill_flag": "FALSE",
+              "fill_source": "",
+              "fill_region": "",
+              "fill_agg_code": "",
+              "QA_code": "1",
+              "scale_factor_observed_only": "0.860596073",
+              "raw_selected_observed_only": "7.35999E+11",
+              "scale_factor_regionally_completed": "0.860596073",
+              "raw_selected_regionally_completed": "7.35999E+11",
+              "source_reference": "direct_wb",
+              "mass_conservation_rel_error_observed_only": "0",
+              "mass_conservation_rel_error_regionally_completed": "0",
+              "pred_abs_error_log": "0.081825818",
+              "loco_mae_log": "0.072584914",
+              "loco_rmse_log": "0.086085814",
+              "n_year": "12",
+              "population_total_raster": "52107783.81",
+              "population_inside_builtup": "51734680",
+              "population_outside_builtup": "373103.8139",
+              "population_outside_builtup_share": "0.007160232",
+              "builtup_cell_count": "433093",
+              "populated_cell_count": "364723",
+              "total_economy_cell_count": "1137313",
+              "builtup_cell_share": "0.380803701",
+              "populated_cell_share": "0.320688324",
+              "status_label": "direct_national_total",
+              "target_indicator_code": "NE.CON.PRVT.PP.KD",
+              "target_unit": "constant 2021 international dollars, PPP"
+            }
+          }
+        ],
+        "raster_properties": {
+          "observed": {
+            "crs": "EPSG:6933",
+            "width": 34735,
+            "height": 14629,
+            "bands": 1,
+            "pixels_per_band": 508138315,
+            "resolution": [
+              1000.0,
+              1000.0
+            ],
+            "dtype": "uint8",
+            "nodata": 255.0,
+            "tiled": true,
+            "block_shapes": [
+              [
+                512,
+                512
+              ]
+            ],
+            "overviews": [],
+            "bounds": [
+              -17367530.0,
+              -7314460.0,
+              17367470.0,
+              7314540.0
+            ]
+          },
+          "completed": {
+            "crs": "EPSG:6933",
+            "width": 34735,
+            "height": 14629,
+            "bands": 1,
+            "pixels_per_band": 508138315,
+            "resolution": [
+              1000.0,
+              1000.0
+            ],
+            "dtype": "uint8",
+            "nodata": 255.0,
+            "tiled": true,
+            "block_shapes": [
+              [
+                512,
+                512
+              ]
+            ],
+            "overviews": [],
+            "bounds": [
+              -17367530.0,
+              -7314460.0,
+              17367470.0,
+              7314540.0
+            ]
+          }
+        },
+        "requests": [
+          {
+            "key": "record",
+            "url": "https://zenodo.org/api/records/21122277",
+            "error": "HTTPSConnectionPool(host='zenodo.org', port=443): Read timed out. (read timeout=50)"
+          },
+          {
+            "key": "table3",
+            "url": "https://www.nature.com/articles/s41597-026-07919-4/tables/3",
+            "final_url": "https://www.nature.com/articles/s41597-026-07919-4/tables/3",
+            "status": 200,
+            "bytes": 167436,
+            "md5": "7a740ff8a46044ba7c6a21cffa071510",
+            "path": "/tmp/catalogue-2026-11-25/readers/global-1km-gridded-household-consumption-ppp/independent-validation/table3.html",
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Accept-Ranges": "bytes",
+              "Content-Length": null
+            }
+          },
+          {
+            "key": "code",
+            "url": "https://ndownloader.figshare.com/files/63521514",
+            "final_url": "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/63521514/step09_downscale_to_grid.py?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261125/auto/s3/aws4_request&X-Amz-Date=20261125T111516Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22step09_downscale_to_grid.py%22&response-content-type=text%2Fx-python&X-Amz-Signature=cc1d24bb56fb22118c671bd35948cbe26f02415e30beb2ac8bba889ddf0e1e52",
+            "status": 200,
+            "bytes": 42949,
+            "md5": "c7cacaf44b8cb8eac4079085d9ff911e",
+            "path": "/tmp/catalogue-2026-11-25/readers/global-1km-gridded-household-consumption-ppp/independent-validation/code.py",
+            "headers": {
+              "Content-Type": "text/x-python",
+              "Accept-Ranges": "bytes",
+              "Content-Length": "42949"
+            }
+          },
+          {
+            "key": "economy",
+            "url": "https://zenodo.org/api/records/21122277/files/country_year_metadata_release.csv/content",
+            "final_url": "https://zenodo.org/api/records/21122277/files/country_year_metadata_release.csv/content",
+            "status": 200,
+            "bytes": 1182797,
+            "md5": "65ac6f18d21b95eb9975a3808758f444",
+            "path": "/tmp/catalogue-2026-11-25/readers/global-1km-gridded-household-consumption-ppp/independent-validation/economy.csv",
+            "headers": {
+              "Content-Type": "text/plain; charset=utf-8, text/plain; charset=utf-8",
+              "Accept-Ranges": "bytes",
+              "Content-Length": null
+            }
+          },
+          {
+            "key": "observed",
+            "url": "https://zenodo.org/api/records/21122277/files/qa_flag_2024.tif/content",
+            "final_url": "https://zenodo.org/api/records/21122277/files/qa_flag_2024.tif/content",
+            "status": 200,
+            "bytes": 11733350,
+            "md5": "cffe1b3ecbc5341c0ab41371ed430dfd",
+            "path": "/tmp/catalogue-2026-11-25/readers/global-1km-gridded-household-consumption-ppp/independent-validation/observed.tif",
+            "headers": {
+              "Content-Type": "image/tiff, image/tiff",
+              "Accept-Ranges": "bytes",
+              "Content-Length": "11733350"
+            }
+          },
+          {
+            "key": "completed",
+            "url": "https://zenodo.org/api/records/21122277/files/qa_flag_fill_2024.tif/content",
+            "final_url": "https://zenodo.org/api/records/21122277/files/qa_flag_fill_2024.tif/content",
+            "status": 200,
+            "bytes": 13143650,
+            "md5": "43e74ed811a8cd4eafbe64c678334cb4",
+            "path": "/tmp/catalogue-2026-11-25/readers/global-1km-gridded-household-consumption-ppp/independent-validation/completed.tif",
+            "headers": {
+              "Content-Type": "image/tiff, image/tiff",
+              "Accept-Ranges": "bytes",
+              "Content-Length": "13143650"
+            }
+          },
+          {
+            "url": "https://zenodo.org/records/21122277",
+            "error": "HTTPSConnectionPool(host='zenodo.org', port=443): Read timed out. (read timeout=20)"
+          }
+        ],
+        "downloaded_data_bytes": 26059797,
+        "metadata_sufficiency": {
+          "sufficient_for_test": true,
+          "reason": "Named asset URLs and per-asset QA structure references, separate categorical legends, EPSG caution, NoData, and economy-table semantics support correct retrieval and interpretation without parent context. Provider Table 3 independently agrees with both legends.",
+          "caveats": [
+            "No valid zero consumption may be inferred from QA=0 (outside built-up mask).",
+            "Economy-year QA_code applies to completed variant, not observed-only.",
+            "QA is categorical, not an ordinal quality score.",
+            "Results are modeled allocations, not surveyed individual household observations."
+          ]
+        },
+        "mapping_row": {
+          "dataset_release_route": "Zenodo DOI 10.5281/zenodo.21122277, entry version 2.0; /api/records/21122277/files/<name>/content",
+          "format_preparation": "72 annual GeoTIFF assets and one CSV per entry; sampled QA files are DEFLATE, tiled 512x512, EPSG:6933, 1 km, uint8, NoData255, no overviews. Prepare COGs with nearest-neighbour QA overviews for multiscale service; consumption COG preparation not tested.",
+          "redistribution_conditions": "Entry declares CC-BY-4.0: attribution, license link, identify changes. Both fresh Zenodo API and landing-page requests timed out; independent release license verification unavailable in this test. Rights administrator not established.",
+          "data_access": "PASS: two full QA files and CSV retrieved anonymously with HTTP200 and matching entry MD5. No credentials, paid access or form.",
+          "federation": "Not established: anonymous access confirmed and entry license allows reuse, but qualified cloud-native distribution/COG and federation suitability not demonstrated. Do not mark all cloud+allowed+anonymous criteria passed.",
+          "download_size_scope": {
+            "release_entry_bytes": 4208993451,
+            "release_entry_files": 73,
+            "test_data_bytes": 26059797,
+            "scope": "Whole global 2024 QA rasters (both variants), full economy-year CSV. Release total comes from entry inventory, not fresh API listing."
+          },
+          "element_count_unit": "Each sampled QA band has 508,138,315 grid-cell slots (34,735 x 14,629), including mask/NoData; CSV has 3,024 economy-year rows. QA units are categories. Consumption units in entry: constant 2021 international dollars PPP per cell or per capita.",
+          "evidence_date_open_questions": "2026-11-25: direct bytes/checksums, rasterio properties and samples, provider Table 3, production QA code, economy-year CSV. Fresh full inventory/license record inaccessible (API and landing-page timeouts); consumption amounts and all years not sampled; cloud federation remains unverified."
+        },
+        "caveats": [
+          "Full-release byte count/file count are copied from current entry, not independently verified because fresh record API request timed out.",
+          "Only two QA rasters were structurally inspected; do not extrapolate their exact grid dimensions to all 72 raster assets without verification.",
+          "No consumption amount pixel was requested or downloaded; concrete test concerns QA interpretation.",
+          "No COG conversion, hosting, sharing or publication performed."
+        ]
+      }
+    },
+    {
+      "card_id": "cra5-dataset-github",
+      "record": "metadata/drafts/cra5-dataset-github.yaml",
+      "final_entry_sha256": "c352726a3189e10d174f1ccf7c451346d8661325b495e95194a6944b600303b0",
+      "reader_result": {
+        "reader": "fresh independent entry-only reader",
+        "date": "2026-11-25",
+        "recorded_at": "2026-11-25T11:28:43.377748+00:00",
+        "entry_path": "/tmp/catalogue-2026-11-25/readers/cra5-dataset-github/entry.yaml",
+        "entry_sha256": "c352726a3189e10d174f1ccf7c451346d8661325b495e95194a6944b600303b0",
+        "selected_revision": "0e83ac8c9973815078136dd54b1b59a80f0cdde1",
+        "doi_predecessor": "ff67f4d97e36bc6f54fc245abf81133e8900bee1",
+        "decoder_revision": "2b9e06d8ca31f7b27c5039c9b5fc3334a43b4976",
+        "scope": "Read only entry and linked/provider material. No catalogue repository, parent research, sibling temp files or earlier test outputs. Anonymous network access; local validation only.",
+        "urls": {
+          "README-selected.md": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/raw/0e83ac8c9973815078136dd54b1b59a80f0cdde1/README.md",
+          "revision.diff": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/commit/0e83ac8c9973815078136dd54b1b59a80f0cdde1.diff",
+          "frame.bin": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/0e83ac8c9973815078136dd54b1b59a80f0cdde1/1979/1979-01-01T00%3A00%3A00.bin",
+          "source.tar.gz": "https://codeload.github.com/taohan10200/CRA5/tar.gz/2b9e06d8ca31f7b27c5039c9b5fc3334a43b4976",
+          "treesize.json": "https://huggingface.co/api/datasets/taohan10200/CRA5-Dataset/treesize/0e83ac8c9973815078136dd54b1b59a80f0cdde1",
+          "article_xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13443884/fullTextXML",
+          "article": "https://www.nature.com/articles/s41597-026-07381-2",
+          "licence_terms": "https://creativecommons.org/licenses/by/4.0/",
+          "datacite": "https://api.datacite.org/dois/10.57967/hf/8429",
+          "checkpoint": "https://cra5.s3.ap-southeast-2.amazonaws.com/cra5_268v_300k.pth",
+          "grid_indexing": "https://confluence.ecmwf.int/pages/viewpage.action?pageId=97369071",
+          "t2m_parameter": "https://codes.ecmwf.int/grib/param-db/167"
+        },
+        "download_receipts": [
+          {
+            "file": "README-selected.md",
+            "url": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/raw/0e83ac8c9973815078136dd54b1b59a80f0cdde1/README.md",
+            "status": 200,
+            "bytes": 26023,
+            "sha256": "d126c4eb22cc08517208d8f229c4dac292d4e3c1fdedf9fcc71dd3031827e4ea"
+          },
+          {
+            "file": "revision.diff",
+            "url": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/commit/0e83ac8c9973815078136dd54b1b59a80f0cdde1.diff",
+            "status": 200,
+            "bytes": 639,
+            "sha256": "9bd8698220d3679365bd11866865e6879041ab33f872916c138ecc5c2d57f3cc"
+          },
+          {
+            "file": "frame.bin",
+            "url": "https://huggingface.co/datasets/taohan10200/CRA5-Dataset/resolve/0e83ac8c9973815078136dd54b1b59a80f0cdde1/1979/1979-01-01T00%3A00%3A00.bin",
+            "status": 200,
+            "bytes": 2386828,
+            "sha256": "cf6a9a4f44790d414a791ea7cb2bb50fa037cf1527ef35d4ed187073a29155e9"
+          },
+          {
+            "file": "source.tar.gz",
+            "url": "https://codeload.github.com/taohan10200/CRA5/tar.gz/2b9e06d8ca31f7b27c5039c9b5fc3334a43b4976",
+            "status": 200,
+            "bytes": 10017605,
+            "sha256": "97ff09f21c3a3e7c59b8e446c389fa245a724549cc8fef56e482aabfa594e676"
+          },
+          {
+            "file": "treesize.json",
+            "url": "https://huggingface.co/api/datasets/taohan10200/CRA5-Dataset/treesize/0e83ac8c9973815078136dd54b1b59a80f0cdde1",
+            "status": 200,
+            "bytes": 32,
+            "sha256": "7ed65864a4ac7c12170cd0082d8ba0b716e7c3a7095ee6704babe13acfac36d6"
+          }
+        ],
+        "checkpoint": {
+          "url": "https://cra5.s3.ap-southeast-2.amazonaws.com/cra5_268v_300k.pth",
+          "bytes": 1619702223,
+          "sha256": "812a6d09ff039e4ab468915942e7fd00f11e7c58b839cd1b60fe1d0586a40dad",
+          "anonymous": true,
+          "status": 200,
+          "range_status": 206
+        },
+        "bitstream_header": {
+          "latent_shape": [
+            18,
+            36
+          ],
+          "strings": 2,
+          "string_byte_lengths": [
+            2386800,
+            8
+          ],
+          "total_consumed": 2386828,
+          "physical_values_read": 0
+        },
+        "licence": {
+          "selected_data_declaration": "CC-BY-4.0",
+          "verified": true,
+          "source_file": "README-selected.md",
+          "provider_revision_diff": "README-only replacement of cdla-sharing-1.0 with cc-by-4.0; no claim of retroactive relicensing",
+          "unchanged_subtrees": 46,
+          "tree_comparison_files": [
+            "tree-0e83ac8.json",
+            "tree-ff67f4d.json"
+          ],
+          "article_data_statement": "Methods and Data availability explicitly state CC BY 4.0 for CRA5 dataset",
+          "article_own_licence": "CC-BY-NC-ND-4.0, distinct from dataset licence",
+          "decoder_software_terms": "BSD 3-Clause Clear in setup.py; individual files retain other component notices",
+          "redistribution": "Allowed under the selected distribution declaration, including conversion; give appropriate credit, link licence, identify changes, retain supplied notices, no additional restrictions",
+          "licensing_party_identity": "not established"
+        },
+        "access": {
+          "anonymous": true,
+          "credentials_used": false,
+          "sample_http_status": 200,
+          "checksum_matches_entry": true
+        },
+        "cloud": {
+          "source_storage": "Hugging Face HTTPS object delivery; checkpoint Amazon S3",
+          "delivered_format": "custom learned-compression binary bitstream per complete global hour",
+          "preparation": "decode entire hour with matching checkpoint, inverse normalization, then convert/rechunk to a cloud analytical format",
+          "selective_cloud_access_demonstrated": false,
+          "direct_analytical_federation_ready": false,
+          "eligible_after_preparation": "selected data licence and anonymous access satisfy conditions; cloud-native analytical representation still required"
+        },
+        "dataset_download": {
+          "bytes": 2386828,
+          "scope": "one whole global state: 1979-01-01T00:00:00Z, 268 channels, 721 latitudes, 1440 longitudes"
+        },
+        "full_release": {
+          "stored_bytes_api": 951184000259,
+          "file_count_entry": 403257,
+          "bitstream_count_entry": 403248,
+          "file_counts_freshly_recounted": false,
+          "paper_stated_frames": 394464,
+          "unique_time_count_verified": false
+        },
+        "physical_result": {
+          "value": 298.3111572265625,
+          "unit": "K",
+          "variable": "t2m",
+          "channel": 263,
+          "latitude": 0,
+          "longitude": 0,
+          "time": "1979-01-01T00:00:00Z",
+          "shape": [
+            268,
+            721,
+            1440
+          ],
+          "elements": 278248320,
+          "decoded_bytes": 1112993280,
+          "dtype": "torch.float32",
+          "elapsed_seconds": 15.91973212454468,
+          "kind": "lossy reconstructed reanalysis value, not direct instrument observation",
+          "coordinate_verification": "Linked ECMWF regular-grid documentation explicitly gives upper-left longitude 0, latitude 90; spacing 0.25 degrees establishes [360,0] = [0 latitude,0 longitude].",
+          "unit_evidence": "Independently verified in linked provider descriptor: Table 1 identifies 2 Meter Temperature as t2m; Table 2 surface-variable row explicitly labels t2m (K). The preceding paragraph states that unnormalized values are compared in native units. Evidence extracted from linked fullTextXML, not inferred from the numeric value.",
+          "unit_evidence_details": {
+            "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13443884/fullTextXML",
+            "article_url": "https://www.nature.com/articles/s41597-026-07381-2",
+            "source_file": "article.xml",
+            "source_sha256": "de7f7dd896b9b8476519580bc4c6500d0b79e8ee4bf85501f210d9c4aede923a",
+            "tables": [
+              {
+                "id": "Tab2",
+                "label": "Table 2",
+                "surface_unit_label": "t2m (K)",
+                "scope": "Table 2 surface variables in native units"
+              }
+            ],
+            "verified_at": "2026-11-25T11:30:50.622754+00:00",
+            "decode_repeated": false
+          }
+        },
+        "environment": {
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "isolation": "/tmp/cra5-independent-0KBzuAIb/venv",
+          "python": "3.10.20",
+          "torch": "2.1.2",
+          "numpy": "1.25.0",
+          "compressai": "1.2.8",
+          "source_install": "uv pip install -e pinned source; succeeded",
+          "base_environment_modified": false
+        },
+        "limitations": [
+          "Lossy reconstructed reanalysis values must not be presented as direct instrument observations.",
+          "Stored file count differs from paper frame count; unique times not independently inventoried.",
+          "Converted storage size not established.",
+          "Licensing-party identity not independently established.",
+          "Coordinate interpretation follows entry and linked regular-grid documentation; no independent geolocation tags exist inside bitstream."
+        ],
+        "decode_log": "torch 2.1.2 threads 16\nThe serving device is cpu\nmodel_ready_seconds 2.89831570815295\n{\"value\": 298.3111572265625, \"unit\": \"K\", \"variable\": \"t2m\", \"channel\": 263, \"latitude\": 0, \"longitude\": 0, \"time\": \"1979-01-01T00:00:00Z\", \"shape\": [268, 721, 1440], \"elements\": 278248320, \"decoded_bytes\": 1112993280, \"dtype\": \"torch.float32\", \"elapsed_seconds\": 15.91973212454468, \"kind\": \"lossy reconstructed reanalysis value, not direct instrument observation\"}\n",
+        "observed_physical_element_count": 1,
+        "reconstructed_array_element_count": 278248320,
+        "status": "success_physical_value_decoded",
+        "decode_invocation": "PYTHONPATH=pinned-source venv/bin/python -u decode.py; only entry-prescribed mock for unused ERA5 downloader; torch.hub cache pointed to locally downloaded provider checkpoint; no decoder source edits.",
+        "runtime_block": null,
+        "mapping_row": {
+          "dataset_release_route": "CRA5 revision 0e83ac8 (2026-04-17), Hugging Face anonymous HTTPS; DOI predecessor ff67f4d has identical data subtrees",
+          "cloud_format_preparation": "Custom learned-compression .bin per global hour; whole-hour model decode + inverse normalization required, then cloud analytical conversion/rechunking",
+          "redistribution_conditions": "Selected dataset declares CC BY 4.0; credit creators, link licence, mark modifications, retain notices/no extra restrictions. Decoder/component terms distinct; licensing-party identity remains unknown.",
+          "access": "Anonymous file and checkpoint access demonstrated; no account/CDS credentials needed for decode-only path",
+          "federation": "Direct selective analytical federation: not yet. Cloud-hosted + redistribution allowed + anonymous, but custom bitstream requires preparation; eligible after conversion.",
+          "download_bytes_scope": "2,386,828-byte first-hour bitstream; separate 1,619,702,223-byte checkpoint. Source archive 10,017,605 bytes; metadata/software downloads separate. Whole release stored bytes API 951,184,000,259.",
+          "element_count_unit": "1 checked physical scalar: t2m 298.3111572265625 K at 0 N,0 E,1979-01-01T00:00Z; decoded array 278,248,320 float32 elements across heterogeneous variables/units, 1,112,993,280 bytes. This is lossy reanalysis reconstruction.",
+          "evidence_date_open_questions": "2026-11-25: exact entry SHA256, sample checksum match, selected licence + paper declaration, root Git OID comparison, successful physical decode. Unique-time coverage/file-count discrepancy (403,248 entry bitstreams vs 394,464 paper frames), licensor identity and converted storage size unresolved."
+        },
+        "decoded_entry_sha256": "7c861941250a132e856b272756066779913c5b4cb5cd7e8553ea6588c496320f",
+        "final_entry_reread": {
+          "timestamp": "2026-11-25T11:30:13.953522+00:00",
+          "change": "Entry now explicitly records descriptor 394,464 hourly frames vs inventory 403,248 bitstreams; relationship/unique-time completeness unreconciled, no inferred coverage extension.",
+          "effect": "No change to source URLs, sample checksum, decoder instructions or physical-value interpretation. Prior successful decode remains applicable. No downloads or decoding repeated."
+        }
+      }
+    }
+  ]
+}
